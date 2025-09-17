@@ -1,4 +1,4 @@
-Willkommen im Wiki des Metadateneditor Berlin.
+### Willkommen im Wiki des Metadateneditor Berlin
 
 Hier finden Sie Dokumentationen zum Betrieb und zur Nutzung, sowie eine Systembeschreibung und die Entwicklungsdokumentation.
 
