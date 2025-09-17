@@ -1,4 +1,4 @@
-# Willkommen auf der Wiki-Seite des Metadateneditor Berlin
+
 
 * Dokumentation
   * [Systembeschreibung](Systembeschreibung)
