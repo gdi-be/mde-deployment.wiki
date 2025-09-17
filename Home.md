@@ -2,6 +2,6 @@
 
 
 ## Dokumentation
-* [Systembeschreibung](docs/system)
+* [Systembeschreibung](system_documentation)
 * [Betriebsanleitung](https://github.com/gdi-be/mde-deployment/blob/main/README.md)
-* [Entwicklungsdokumentation](docs/developement)
+* [Entwicklungsdokumentation](developement_documentation)
