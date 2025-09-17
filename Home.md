@@ -3,5 +3,5 @@
 
 ## Dokumentation
 * [Systembeschreibung](system_documentation)
-* [Betriebsanleitung](https://github.com/gdi-be/mde-deployment/blob/main/INSTALLATION.md)
+* [Betriebsanleitung](operating_documentation)
 * [Entwicklungsdokumentation](developement_documentation)
