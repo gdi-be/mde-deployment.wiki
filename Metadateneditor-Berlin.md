@@ -6,4 +6,4 @@ Hier finden Sie Dokumentationen zum Betrieb und zur Nutzung, sowie eine Systembe
   * [Systembeschreibung](Systembeschreibung)
   * [Betriebsanleitung](Betriebsanleitung)
   * [Entwicklungsdokumentation](Entwicklungsdokumentation)
-  * [Nutzungsanleitung](https://github.com/gdi-be/mde-deployment/blob/main/docs/handbuch.md)
+  * [Nutzungsanleitung (Handbuch)](https://github.com/gdi-be/mde-deployment/blob/main/docs/handbuch.md)
