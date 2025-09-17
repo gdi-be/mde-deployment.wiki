@@ -5,7 +5,7 @@ Für Details zu den einzelnen Änderungen verweisen wir auf die automatisch gene
 * [mde-backend](https://github.com/gdi-be/mde-backend/blob/main/CHANGELOG.md)
 * [mde-client](https://github.com/gdi-be/mde-client/blob/main/CHANGELOG.md)
 
-# Systemarchitektur
+# Entwicklungsprozess
 
-Aufgrund der Anforderungen an Wartbarkeit, Zuverlässigkeit, Sicherheit und Nutzerfreundlichkeit wurde das System modular aufgebaut, automatisiert getestet und mit klar definierten Schnittstellen zwischen mde-backend und mde-client implementiert. Details können der [Systembeschreibung](Systembeschreibung) entnommen werden.
+Aufgrund der Anforderungen an Wartbarkeit, Zuverlässigkeit, Sicherheit und Nutzerfreundlichkeit wurde das System modular aufgebaut, automatisiert getestet und mit klar definierten Schnittstellen zwischen mde-backend und mde-client implementiert. Details können der [Systembeschreibung](Systembeschreibung) entnommen werden. Dieser Grundaufbau wurde in den Version 1.0.0 von mde-backend und mde-client implementiert und.
 
