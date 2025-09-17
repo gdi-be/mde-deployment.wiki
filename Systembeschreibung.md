@@ -1,5 +1,3 @@
-## Systembeschreibung
-
 Die entwickelte Anwendung ist ein modular aufgebautes System zur Verwaltung von Daten und Diensten. Sie basiert auf einer Container-Infrastruktur, die über _podman_ orchestriert wird. Die Architektur umfasst vier zentrale Komponenten:
 
 ---
