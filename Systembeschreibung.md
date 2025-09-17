@@ -48,6 +48,8 @@ Der Dienst **mde-backend** stellt die eigentliche Business-Logik der Anwendung b
 - **Konfiguration**:
   - Anpassbar über eine `variables.json`-Datei und Log4j2-Konfiguration.
   - Zugriff auf Zertifikate für gesicherte Verbindungen.
+- **Framework**:
+  - Spring Boot
 
 ---
 
@@ -62,6 +64,8 @@ Der Dienst **mde-client** stellt die grafische Benutzeroberfläche (GUI) der Anw
 - **Technische Umsetzung**:
   - Containerbasiert ausgeliefert.
   - Konfiguration über `.env`-Datei und angebundene Volumes.
+- **Framework**:
+  - SvelteKit
 
 ---
 
