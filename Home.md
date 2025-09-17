@@ -1,1 +1,1 @@
-Welcome to the mde-deployment wiki!
+Welcome im Wiki des Metadateneditor Berlin
