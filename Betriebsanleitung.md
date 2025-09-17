@@ -37,8 +37,33 @@ Nutzer können nun die angelegten Rollen entsprechend zugewiesen werden.
 
 ## Updates
 
-Updates können einfach via `git pull` und anschliessendem Neustart eingespielt werden.
+Updates können einfach via `git pull` und anschließendem Neustart eingespielt werden.
 
 ## Importer
 
-Die Verwendung des Importers ist in der README des Backends beschrieben.
+Die Verwendung des Importers ist in der [README des Backends](https://github.com/gdi-be/mde-backend/blob/main/README.md) beschrieben.
+
+# Build- und Releaseprozess (CI/CD)
+
+Für mde-backend und mde-frontend wird **Semantic Versioning** eingesetzt, um Versionssprünge klar und nachvollziehbar zu gestalten. Zusätzlich wird das **Semantic Commit Convention**-Schema genutzt, sodass jede Änderung im Code eindeutig klassifiziert ist (z. B. `feat`, `fix`, `chore`) und automatisch in die Versionsbestimmung und Release-Notes einfließt.
+
+Die Releases werden über eine **GitHub Action** ausgelöst, die manuell gestartet werden muss. Dazu unter "actions" links "Release" auswählen und über den "Run workflow" button starten. Folgende Schritte laufen dabei vollständig automatisiert ab:
+
+- **Analyse der Commit-Historie** nach Semantic Commit-Regeln zur Bestimmung der nächsten Version
+- **Generierung von Release-Notes** basierend auf den Commits
+- **Aktualisierung des Changelogs** mit den neuen Änderungen
+- **Commit und Push der neuen Version** zurück in das Repository
+- **Veröffentlichung des Releases** auf GitHub
+- **Erstellung eines Docker-Images** in der entsprechenden Version
+- **Push des Docker-Images** in die GitHub Container Registry
+
+Dieser Prozess sorgt dafür, dass **Versionsmanagement, Dokumentation und Bereitstellung** weitgehend automatisiert erfolgen und konsistent nach festen Standards dokumentiert sind. Damit wird Transparenz geschaffen und manuelle Fehlerquellen werden minimiert.
+
+Weitere Informationen:
+- [GitHub Actions](https://docs.github.com/en/actions)  
+  - https://github.com/gdi-be/mde-backend/actions/workflows/on-release.yaml
+  - https://github.com/gdi-be/mde-client/actions/workflows/on-release.yaml
+- [semantic-release](https://semantic-release.gitbook.io/)
+
+
+
