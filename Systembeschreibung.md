@@ -1,4 +1,8 @@
-Die entwickelte Anwendung ist ein modular aufgebautes System zur Verwaltung von Daten und Diensten. Sie basiert auf einer Container-Infrastruktur, die über _podman_ orchestriert wird. Die Architektur umfasst vier zentrale Komponenten:
+Diese Skizze veranschaulicht die Architektur des Systems:
+
+![Architektur](https://github.com/gdi-be/mde-deployment/blob/main/docs/architektur.png?raw=true)
+
+Die entwickelte Anwendung ist ein modular aufgebautes System zur Verwaltung von Daten und Diensten. Sie basiert auf einer Container-Infrastruktur, die über _podman_ orchestriert wird. Alle Komponenten sind containerbasiert umgesetzt. Die Architektur umfasst vier zentrale Komponenten:
 
 ---
 
@@ -68,6 +72,28 @@ Der Dienst **mde-client** stellt die grafische Benutzeroberfläche (GUI) der Anw
   - SvelteKit
 
 ---
+
+### 5. **Externe Komponenten**
+
+Das System verwendet zur Datenhaltung eine PostgreSQL-Datenbank, die extern bereitgestellt wird. Der Hostname, Nutzer und das Passwort werden in der `.env`-Datei konfiguriert.
+
+Zudem benötigt das System zur Veröffentlichung der Metadaten ein Geonetwork-Opensource, das ebenfalls extern bereitgestellt wird. Die Zugangsdaten werden ebenfalls in der `.env`-Datei konfiguriert.
+
+### 6. **Datenhaltung und Datenfluss**
+
+Es gibt grundsätzlich drei wesentliche Knotenpunkte, wo Daten persistiert werden. Dies ist massgeblich die PostgreSQL-Datenbank als führendes System. Dort werden die erfassten oder importierten Metadaten in einer Tabelle als JSONB-Felder gespeichert.
+
+Um die Suche zu beschleunigen wird zusätzlich ein Lucene-Suchindex aufgebaut. Dieser wird zwar persistent abgespeichert, ist aber temporär, sobald die Anwendung (Backend) neu gestartet wird wird der Suchindex neu generiert.
+
+Der dritte Knotenpunkt ist das Geonetwork, welches die generierten ISO-Metadaten persistiert.
+
+### 7. **Datenmodell**
+
+Es gibt in der DB nur drei Tabellen. In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits ausgeführt wurden. In `service_deletion` wird gespeichert, welche Dienste in der Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW zu löschen.
+
+Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als JSONB-Objekte gespeichert werden. Diese sind aufgeteilt in technische, Client, und ISO-Metadaten. Diese sind jeweils mittels Java-Klassen modelliert. Die Modellierung findet sich im folgenden Diagramm:
+
+![Modellierung](https://github.com/gdi-be/mde-deployment/blob/main/docs/relations.svg?raw=true)
 
 ### Gesamtsystem
 
