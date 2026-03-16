@@ -95,6 +95,10 @@ Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als J
 
 ![Modellierung](https://github.com/gdi-be/mde-deployment/blob/main/docs/relations.svg?raw=true)
 
+Das Datenbank-Modell selbst ist hier abgebildet:
+
+![DB-Modellierung](https://github.com/gdi-be/mde-deployment/blob/main/docs/db.png?raw=true)
+
 ### Gesamtsystem
 
 Das System arbeitet als integrierte Plattform, bei der **NGINX** als zentrales Gateway dient, **Keycloak** die Authentifizierung übernimmt, das **Backend** die Geschäftslogik ausführt und der **Client** als Benutzeroberfläche fungiert.
