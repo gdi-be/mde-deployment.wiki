@@ -89,7 +89,7 @@ Der dritte Knotenpunkt ist das Geonetwork, welches die generierten ISO-Metadaten
 
 ### 7. **Datenmodell**
 
-Es gibt in der DB nur drei Tabellen. In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits ausgeführt wurden. In `service_deletion` wird gespeichert, welche Dienste in der Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW zu löschen.
+Es gibt in der DB (Datenbank) nur drei Tabellen. In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits ausgeführt wurden. In `service_deletion` wird gespeichert, welche Dienste in der Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW zu löschen.
 
 Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als JSONB-Objekte gespeichert werden. Diese sind aufgeteilt in technische, Client, und ISO-Metadaten. Diese sind jeweils mittels Java-Klassen modelliert. Die Modellierung findet sich im folgenden Diagramm:
 
