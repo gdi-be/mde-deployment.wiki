@@ -1,3 +1,9 @@
+### Gesamtsystem
+
+Das System arbeitet als integrierte Plattform, bei der **NGINX** als zentrales Gateway dient, **Keycloak** die Authentifizierung übernimmt, das **Backend** die Geschäftslogik ausführt und der **Client** als Benutzeroberfläche fungiert.
+Die Kommunikation zwischen den Diensten erfolgt intern über ein Docker-Netzwerk, während externe Zugriffe ausschließlich über den NGINX-Reverse-Proxy möglich sind.
+Durch diese Architektur wird eine klare Trennung von Zuständigkeiten, hohe Modularität und Sicherheit erreicht.
+
 Diese Skizze veranschaulicht die Architektur des Systems:
 
 ![Architektur](https://github.com/gdi-be/mde-deployment/blob/main/docs/architektur.png?raw=true)
@@ -98,9 +104,3 @@ Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als J
 Das Datenbank-Modell selbst ist hier abgebildet:
 
 ![DB-Modellierung](https://github.com/gdi-be/mde-deployment/blob/main/docs/db.png?raw=true)
-
-### Gesamtsystem
-
-Das System arbeitet als integrierte Plattform, bei der **NGINX** als zentrales Gateway dient, **Keycloak** die Authentifizierung übernimmt, das **Backend** die Geschäftslogik ausführt und der **Client** als Benutzeroberfläche fungiert.
-Die Kommunikation zwischen den Diensten erfolgt intern über ein Docker-Netzwerk, während externe Zugriffe ausschließlich über den NGINX-Reverse-Proxy möglich sind.
-Durch diese Architektur wird eine klare Trennung von Zuständigkeiten, hohe Modularität und Sicherheit erreicht.
