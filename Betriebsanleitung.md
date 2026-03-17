@@ -8,10 +8,11 @@ Projektteile `mde-backend`, `mde-client` und `mde-deployment`.
 
 Der Geltungsbereich umfasst:
 
-- die Testumgebung auf Basis von `docker-compose-test.yml` (inklusive internem
-  GNOS und Elasticsearch)
+- die Testumgebung auf Basis von `docker-compose-test.yml` (inklusive
+  bereitgestelltem GeoNetwork Open Source (GNOS) als Container
+  `mde-gnos` und Elasticsearch als Container `mde-elasticsearch`)
 - die Produktivumgebung auf Basis von `docker-compose-prod.yml` (mit extern
-  bereitgestelltem GNOS und externer PostgreSQL-Instanz)
+  bereitgestellter GNOS-Instanz und externer PostgreSQL-Instanz)
 
 ## 2. Zielgruppe
 
@@ -207,7 +208,7 @@ Typische Betriebsstörungen und zugehörige Maßnahmen:
 
 - Bei Berechtigungsproblemen mit gemounteten Volumes erfolgt die Prüfung von
   Besitz- und Zugriffsrechten auf Hostebene. Ergänzend kann die Volume-Option
-  `,U` verwendet werden, um UID/GID-Anpassungen durchzuführen.
+  `,U` (Komma-U) verwendet werden, um UID/GID-Anpassungen durchzuführen.
 - Bei Einsatz selbstsignierter Zertifikate erfolgt der Import des Zertifikats in
   den `cacerts`-Keystore des jeweils betroffenen Containers. Beispiel:
 
