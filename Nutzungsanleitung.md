@@ -1,20 +1,23 @@
 - [Allgemeines](#allgemeines)
-  - [Technische Voraussetzungen für Nutzende](#technische-voraussetzungen-für-nutzende)
+- [Technische Voraussetzungen für Nutzende](#technische-voraussetzungen-für-nutzende)
   - [Barrierearmut](#barrierearmut)
   - [Rollen](#rollen)
   - [Hilfe & Support](#hilfe--support)
-- [Workflow](#workflow)
+- [Arbeitsabläufe](#arbeitsabläufe)
+  - [Metadatensatz anlegen und bearbeiten](#metadatensatz-anlegen-und-bearbeiten)
+  - [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen)
+  - [Zuweisen](#zuweisen)
 - [Die Oberfläche und ihre Funktionen](#die-oberfläche-und-ihre-funktionen)
   - [Anmeldung](#anmeldung)
+  - [Die Kopfzeile](#die-kopfzeile)
   - [Breadcrumb-Navigation](#breadcrumb-navigation)
   - [Mein Account](#mein-account)
   - [Metadaten Übersicht](#metadaten-übersicht)
     - [Neuerfassung](#neuerfassung)
     - [Filter Eingabe](#filter-eingabe)
     - [Statusfilter](#statusfilter)
-  - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
-- [Das Editier-Formular](#das-editier-formular)
-- [Zuweisen](#zuweisen)
+    - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
+  - [Das Editier-Formular](#das-editier-formular)
 - [Glossar](#glossar)
 
 ## Allgemeines
@@ -76,18 +79,53 @@ Bei der Anmeldung am MDE wird die Rolle automatisch über die Software KeyCloak 
 
 TODO: Ansprechpartner für Fragen und Support angeben
 
-## Workflow
+## Arbeitsabläufe
 
-Grundsätzlich ist der Workflow so konzipiert, dass ein Benutzer mit der Rolle DHS einen Metadatensatz anlegt und die notwendigen Angaben vornimmt. Anschließend übergibt er den Metadatensatz der Rolle Redakteur. Der Redakteur vervollständigt die Angaben und übergibt den Metadatensatz an die Rolle QS, die die Angaben überprüft und mit einer Freigabe zurück an die Rolle Redakteur übergibt. Der Redakteur veröffentlicht abschließend den Metadatensatz.
-
-Folgende Besonderheiten sind implementiert:
-
-- Metadatensätze können auch von der Rolle Redakteur angelegt werden
-- Der Rolle Administrator stehen alle Funktionen zur Verfügung
-
-Die folgende Skizze zeigt den gesamten Workflow:
+Die folgende Skizze zeigt die Arbeitsabläufe, die im MDE implementiert sind. Je nach Rolle, Berechtigungen und Status eines Metadatensatzes sind unterschiedliche Arbeitsabläufe möglich. Es ist zu beachten, dass die Arbeitsabläufe nicht strikt linear sind, sondern je nach Situation und Berechtigungen variieren können. In den meisten Fällen findet dabei eine iterative Interaktion zwischen den Rollen statt, um die Qualität der Metadatensätze zu gewährleisten.
 
 ![Workflow](https://github.com/gdi-be/mde-deployment/raw/main/docs/workflow.png "Workflow")
+
+Im Folgenden werden die wichtigsten Arbeitsabläufe detailliert beschrieben.
+
+### Metadatensatz anlegen und bearbeiten
+
+Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu wird in der Übersicht der Metadatensätze die Schaltfläche „Neuerfassung“ angeklickt.
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
+
+Anschließend öffnet sich der Dialog zur Neuerfassung. Siehe dazu auch die Beschreibung der Funktion [Neuerfassung](#neuerfassung) weiter unten. Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Ab jetzt gleichen sich die Arbeitsabläufe [Metadatenpflegen](#metadatensatz-anlegen-und-bearbeiten) und [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen) weitestgehend, da die Bearbeitung eines neu angelegten Metadatensatzes den gleichen Funktionen und Möglichkeiten unterliegt wie die Bearbeitung eines bereits bestehenden Metadatensatzes.
+
+Ist der Datensatz vollständig ausgefüllt muss er einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, kann er von einem Redakteur veröffentlicht werden. Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Metadatenkatalog veröffentlicht.
+
+### Bestehende Metadaten pflegen
+
+Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der Übersicht der Metadatensätze geöffnet werden. Der Metadatensatz muss sich dabei im Status „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Je nach Status kann es erforderlich sein, dass der Metadatensatz zunächst einem Benutzer zugewiesen werden muss. Dies kann entweder selbst oder durch dritte passieren. Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
+
+Die Bearbeitung selbst erfolgt dann über das [Editier-Formular](#editier-formular).
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/formular.png)
+
+### Zuweisen
+
+Da ein Metadatensatz immer wieder von verschiedenen Benutzern bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einem Benutzer oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Benutzern gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
+
+In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten, um einen Metadatensatz einer Rolle oder einem bestimmten Benutzer zuzuweisen. Je nach Rolle des Benutzers und Status des Metadatensatzes stehen unterschiedliche Optionen zur Zuweisung zur Verfügung. Bei Betätigung der Schaltfläche „Zuweisen" öffnet sich ein Dialog, in dem die verfügbaren Optionen angezeigt werden. Dieser sieht für einen von einer DHS erstellten Datensatz wie folgt aus:
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen_dialog.png)
+
+Über die entsprechende Schaltfläche kann ein Metadatensatz einer Rolle oder auch einem bestimmten Benutzer der jeweiligen Rolle zugewiesen werden. Die Optionen der Zuweisung sind je nach Rolle unterschiedlich.
+
+- DHS – kann einen Metadatensatz allgemein an die Rolle Redakteur übergeben
+- Redakteur
+  - kann seine Zuordnung entfernen
+  - kann nur an einen speziellen Benutzer der Rolle DHS den Metadatensatz übergeben.
+  - kann den Metadatensatz an einen speziellen Benutzer der Rolle QS übergeben, falls es bereits Teammitglieder der Rolle QS gibt
+  - kann an die Rolle QS übergeben
+- QS
+  - kann den Metadatensatz an die Rolle Redakteur übergeben
+  - kann den Metadatensatz an einen Team-Member der Rolle Redakteur übergeben
+  - kann den Status Geprüft setzen
+- Administrator – dem Administrator stehen alle Möglichkeiten inklusive der Markierung als geprüft zur Verfügung
 
 ## Die Oberfläche und ihre Funktionen
 
@@ -124,9 +162,9 @@ Die obere Zeile der Übersicht der Metadatensätze stellt die folgenden Funktion
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
 
-Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche sucht über bestehende Metadatensätze, und zwar als Teil des Titels, wobei das Vorkommen der Eingabe ohne Berücksichtigung nach Groß- und Kleinschreibung gesucht wird.
+Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
 
-Wird ein bestehender Metadatensatz übernommen, so werden ausgewählte Felder bereits aus der Vorlage übernommen. Andere ausgewählte Felder sind zwar nicht direkt in die entsprechenden Felder übernommen worden, können aber über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage übernommen werden.
+Wird ein bestehender Metadatensatz übernommen, werden ausgewählte Felder bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden.
 
 Mit einem Klick auf den Button „Metadaten Anlegen“ öffnet sich das Formular zur Eingabe der Metadaten.
 
@@ -191,7 +229,13 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 
 Das Formular zum Editieren der Metadaten besteht aus einer Vielzahl verschiedener Formularelement-Typen. Je nach Art der Eingabe variiert der Typ und ist auf die Eingabe optimiert. Begrenzungen von Texteingaben hinsichtlich ihrer Länge werden am Formularfeld signalisiert.
 
-Pflichtangaben werden mit einem roten Hinweis hervorgehoben.
+Eingaben werden automatisch gespeichert, sobald der Benutzer das Eingabefeld verlässt. Es ist nicht notwendig, die Eingaben manuell zu speichern. Alle Änderungen werden automatisch in der Datenbank gespeichert. Das erfolgreiche Speichern wird durch ein blaues Häkchen am rechten Rand des Eingabefeldes signalisiert.
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/haken.gif)
+
+Der Fortschritt wird durch Balken an den Reitern dargestellt. Je nach Vollständigkeit der Pflichtangaben wird der Fortschrittsbalken grün eingefärbt, während der Hintergrund rot ist. Dadurch lässt sich leicht erkennen, welche Angaben noch fehlen. Ein Überfahren des Balkens mit der Maus zeigt den prozentualen Erfüllungsstand der Pflichtangaben an.
+
+Fehlende Pflichtangaben oder fehlerhafte Eingaben werden im Formular selbst mit einem roten Rahmen hervorgehoben.
 
 Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden ggf. weitere Funktionen angeboten:
 
@@ -203,7 +247,7 @@ Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden 
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt2.png) | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen                                                          |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png) | Löschen                               | es können Eingabebereiche entfernt werden, nachdem eine Sicherheitsabfrage bestätigt wurde                                     |
 
-Das Eingabeformular ist in vier Bereiche unterteilt:
+Das Eingabeformular ist in fünf Bereiche unterteilt:
 
 1. Basisangaben
 2. Einordnung
@@ -211,7 +255,7 @@ Das Eingabeformular ist in vier Bereiche unterteilt:
 4. Weitere Angaben
 5. Dienste
 
-Diese werden als „Karteireiter“ unterhalb des Titels angezeigt und können dort direkt angesteuert werden. Unterhalb der Beschriftung des jeweiligen Reiters signalisiert ein blauer Balken, inwieweit die Vollständigkeit der Angaben erreicht ist. Hat der Balken 100 Prozent der notwendigen Angaben erreicht, färbt er sich grün. Ein Überfähren des Balkens mit der Maus zeigt den prozentualen Erfüllungsstand der Pflichtangaben.
+Diese werden als „Karteireiter“ unterhalb des Titels angezeigt und können dort direkt angesteuert werden. Unterhalb der Beschriftung des jeweiligen Reiters signalisiert ein Balken, inwieweit die Vollständigkeit der Angaben erreicht ist. Der Fortschrittsbalken ist grün eingefärbt, der Hintergrund rot, sodass sich leicht erkennen lässt, welche Angaben noch fehlen. Ein Überfahren des Balkens mit der Maus zeigt den prozentualen Erfüllungsstand der Pflichtangaben.
 
 Pflichtangaben sind abhängig von zuvor getätigten Angaben. So können je nach INSPIRE Relevanz oder auch Angaben zu Diensten weitere Angaben notwendig sein.
 
@@ -219,28 +263,12 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 
 | Icon                                                                           | Beschreibung                                                                                                                                                                                                       |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/kommentare.png)     | es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden. Der jeweils letzte Datensatz kann wieder gelöscht werden                                                                                      |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/kommentare.png)     | es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden. Der jeweils letzte Kommentar kann wieder gelöscht werden                                                                                      |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zurueck_weiter.png) | wechselt in den jeweils nächsten oder vorhergehenden Karteireiter                                                                                                                                                  |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/download.png)       | erzeugt einen Export aller ISO-Metadatendokumente und bietet diese in einem Zip-Archiv zum Download an                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das Zuweisen des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
-
-### Zuweisen
-
-Über die entsprechende Schaltfläche kann ein Metadatensatz einer Rolle oder auch einem bestimmten Benutzer der jeweiligen Rolle zugewiesen werden. Die Optionen der Zuweisung sind je nach Rolle unterschiedlich.
-
-- DHS – kann nur einen Metadatensatz allgemein an die Rolle Redakteur übergeben
-- Redakteur
-  - kann seine Zuordnung entfernen
-  - kann nur an einen speziellen Benutzer der Rolle DHS den Metadatensatz übergeben.
-  - kann den Metadatensatz an einen speziellen Benutzer der Rolle QS übergeben, falls es bereits Teammitglieder der Rolle QS gibt
-  - kann an die Rolle QS übergeben
-- QS
-  - kann den Metadatensatz an die Rolle Redakteur übergeben
-  - kann den Metadatensatz an einen Team-Member der Rolle Redakteur übergeben
-  - kann den Status Geprüft setzen
-- Administrator – dem Administrator stehen alle Möglichkeiten inklusive der Markierung als geprüft zur Verfügung
 
 ## Glossar
 
