@@ -7,8 +7,9 @@ Hier finden sie Anleitungen zum Betrieb und zur Nutzung, sowie eine Systembeschr
   * [Betriebsanleitung](Betriebsanleitung)
   * [Entwicklungsdokumentation](Entwicklungsdokumentation)
   * [Nutzungsanleitung (Handbuch)](Nutzungsanleitung)
-    * [Die Oberfläche und ihre Funktionen](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#die-oberfl%C3%A4che-und-ihre-funktionen)
-    * [Das Editier-Formuar](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#das-editier-formular)
-    * [Zuweisen](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#zuweisen)
+    * [Technische Voraussetzungen für Nutzende](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#technische-voraussetzungen-für-nutzende)
+    * [Arbeitsabläufe](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#arbeitsabläufe)
+    * [Die Oberfläche und ihre Funktionen](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#die-oberfläche-und-ihre-funktionen)
+    * [Glossar](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#glossar)
 
 Eine ausführliche Beschreibung der Datenstruktur befindet sich im [Metadatenprofil](Metadatenprofil-Berlin)
