@@ -22,7 +22,7 @@
 
 Die folgenden Skizze zeigt die Architektur des Metadateneditors (MDE) im Zusammenspiel mit den anderen Komponenten
 
-![Architektur](architektur.png "Architektur")
+![Architektur](https://github.com/gdi-be/mde-deployment/raw/main/docs/architektur.png "Architektur")
 
 Das ActiveDirectory ist über die Software KeyCloak an das Sytem angebunden. Die Authentisierung erfolgt über KeyCloak, das die Rolle und die Kontaktdaten an den MDE übermittelt. Als Datenhaltungskomponente wird eine PostgreSQL-Datenbank eingesetzt. Zur Validierung der ISO-Metadaten sind die Testklassen der GDI-DE angebunden. Die Veröffentlichung der Metadaten erfolgt über die CSW-Schnittstelle im Geonetwork open source.
 
@@ -48,7 +48,7 @@ Folgende Besonderheiten sind implementiert:
 
 Die folgenden Skizze zeigt den gesamten Workflow:
 
-![Workflow](workflow.png "Workflow")
+![Workflow](https://github.com/gdi-be/mde-deployment/raw/main/docs/workflow.png "Workflow")
 
 
 # Die Oberfläche und ihre Funktionen
@@ -63,7 +63,7 @@ Nach der Anmeldung wird dem Benutzer eine Begrüßungsseite angezeigt. Über den
 
 Die Kopfzeile ist im MDE immer sichtbar. Sie besteht aus der Breadcrump, dem Titel und dem persönlichen Bereich. 
 
-![](header.png)
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/header.png)
 
 ## Die Breadcrump
 
@@ -84,7 +84,7 @@ Die obere Zeile der Übersicht der Metadatensätze stellt die folgenden Funktion
 
 Über diesen Button öffnet sich der Dialog zum Erfassen eines neuen Datensatzes. 
 
-![](neuerfassung.png)
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
 
 Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht im eine Suche nach Metadatensätzen zur Verfügung. Die Suche sucht über bestehende Metadatensätze, und zwar als Teil des Titels, wobei das Vorkommen der Eingabe ohne Berücksichtigung nach Groß- und Kleinschreibung gesucht wird. 
 
@@ -126,27 +126,27 @@ Die Metadatensätze werden als Kacheln dargestellt, und zeigen die folgenden Ang
 * Angaben zum Status des Datensatzes
 * Funktionsbuttons
 
-![](kachel.png)
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/kachel.png)
 
 Die Status sind:
 
 | Icon | Funktion | Beschreibung |
 |----------|----------|----------|
-| ![](zu_bearbeiten.png)    | zu bearbeiten | der Datensatz ist bereits von dem angemeldeten Benutzer in Bearbeitung genommen worden und ist damit für andere Benutzer für eine Bearbeitung gesperrt   |
-| ![](meine_metadaten.png) | Meine Metadaten   | der Benutzer hat bereits an diesem Datensatz gearbeitet und ist damit im Team der Bearbeiter. Damit kann der Datensatz ihm direkt zugewiesen werden (siehe Zuweisen von Datensätzen) |
-| ![](redaktion.png) <br> ![](qs.png)    | Angabe zur zugewiesenen Rolle   | die dem Datensatz zur Bearbeitung zugewiesene Rolle wird für die Rollen Redaktion und QS angezeigt  |
-| ![](geprueft.png)   | Geprüft | der Datensatz wurde durch die Qualitätssicherung geprüft und für die Veröffentlichung freigegeben |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zu_bearbeiten.png)    | zu bearbeiten | der Datensatz ist bereits von dem angemeldeten Benutzer in Bearbeitung genommen worden und ist damit für andere Benutzer für eine Bearbeitung gesperrt   |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/meine_metadaten.png) | Meine Metadaten   | der Benutzer hat bereits an diesem Datensatz gearbeitet und ist damit im Team der Bearbeiter. Damit kann der Datensatz ihm direkt zugewiesen werden (siehe Zuweisen von Datensätzen) |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/redaktion.png) <br> ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/qs.png)    | Angabe zur zugewiesenen Rolle   | die dem Datensatz zur Bearbeitung zugewiesene Rolle wird für die Rollen Redaktion und QS angezeigt  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/geprueft.png)   | Geprüft | der Datensatz wurde durch die Qualitätssicherung geprüft und für die Veröffentlichung freigegeben |
 
 Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert. Diese variieren je nach Rolle und Berechtigungen des jeweiligen Benutzers.
 
 | Icon | Funktion | Beschreibung |
 |----------|----------|----------|
-| ![](delete.png)    | Löschen | je nach Berechtigung kann der Benutzer einen Datensatz löschen. Es erfolgt zunächst einen Sicherheitsabfrage, die bestätigt werden muss, um den Datensatz endgültig zu löschen.    |
-| ![](comment.png) | Kommentieren   | es öffnet sich die Dialog zum kommentieren von Datensätzen |
-| ![](print.png)     | Drucken   | öffnet die Leseansicht mit aktivierter Druckfunktion des Browsers  |
-| ![](edit.png)   | Bearbeiten | öffnet das Formular zum Editieren des Datensatzes |
-| ![](takeup.png)   | In Bearbeitung nehmen | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat) ist für andere Benutzer zur Bearbeitung gesperrt. |
-| ![](remove.png)   | Die Bearbeitung beenden und die Zuordnung aufheben | Der Benutzer entfernt seine Zuweisung als Bearbeiter. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für andere Benutzer der Rolle bearbeitbar. |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png)    | Löschen | je nach Berechtigung kann der Benutzer einen Datensatz löschen. Es erfolgt zunächst einen Sicherheitsabfrage, die bestätigt werden muss, um den Datensatz endgültig zu löschen.    |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/comment.png) | Kommentieren   | es öffnet sich die Dialog zum kommentieren von Datensätzen |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/print.png)     | Drucken   | öffnet die Leseansicht mit aktivierter Druckfunktion des Browsers  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/edit.png)   | Bearbeiten | öffnet das Formular zum Editieren des Datensatzes |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)   | In Bearbeitung nehmen | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat) ist für andere Benutzer zur Bearbeitung gesperrt. |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/remove.png)   | Die Bearbeitung beenden und die Zuordnung aufheben | Der Benutzer entfernt seine Zuweisung als Bearbeiter. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für andere Benutzer der Rolle bearbeitbar. |
 
 ## Das Editier-Formular
 
@@ -158,11 +158,11 @@ Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden 
 
 | Icon | Funktion | Beschreibung |
 |----------|----------|----------|
-| ![](help.png)    | Hilfe | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt   |
-| ![](copy.png) | Kopieren   | die Werte können in die Zwischenablage kopiert werden, um sie ggf. in andere Formulare einzufügen |
-| ![](adopt1.png)    |  Wert aus Vorlage übernehmen  | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten des Benutzers aus den Angaben des AD bzw. KeyCloak  |
-| ![](adopt2.png)   | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen |
-| ![](delete.png)   | Löschen | es können Eingabebereiche entfernt werden, nachdem eine Sicherheitsabfrage bestätigt wurde |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/help.png)    | Hilfe | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt   |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/copy.png) | Kopieren   | die Werte können in die Zwischenablage kopiert werden, um sie ggf. in andere Formulare einzufügen |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt1.png)    |  Wert aus Vorlage übernehmen  | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten des Benutzers aus den Angaben des AD bzw. KeyCloak  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt2.png)   | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png)   | Löschen | es können Eingabebereiche entfernt werden, nachdem eine Sicherheitsabfrage bestätigt wurde |
 
 Das Eingabeformular ist in vier Bereiche unterteilt:
 1. Basisangaben
@@ -179,12 +179,12 @@ Unterhalb des Formulars werden in einer Fußzeile die Folgenden Funktionen angeb
 
 | Icon |  Beschreibung |
 |----------|----------|
-| ![](kommentare.png)    | es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden. Der jeweils letzte Datendatz kann wieder gelöscht werden  |
-| ![](zurueck_weiter.png)    | wechselt in den jeweils nächsten oder vorhergehenden Karteireiter  |
-| ![](download.png)  | erzeugt einen Export aller ISO-Metadatendokumente und bietet diese in einen Zip-Archiv zum Download an  |
-| ![](validieren.png)  | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus  |
-| ![](zuweisen.png)  | Ermöglicht des Zuweisen des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.  |
-| ![](freigabe.png)  |  Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann Veröffentlicht werden. Dies bedeutet das der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/kommentare.png)    | es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden. Der jeweils letzte Datendatz kann wieder gelöscht werden  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zurueck_weiter.png)    | wechselt in den jeweils nächsten oder vorhergehenden Karteireiter  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/download.png)  | erzeugt einen Export aller ISO-Metadatendokumente und bietet diese in einen Zip-Archiv zum Download an  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)  | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)  | Ermöglicht des Zuweisen des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.  |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)  |  Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann Veröffentlicht werden. Dies bedeutet das der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
 
 ## Zuweisen
 
