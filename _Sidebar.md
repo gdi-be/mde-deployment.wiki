@@ -4,4 +4,8 @@
   * [Betriebsanleitung](Betriebsanleitung)
   * [Entwicklungsdokumentation](Entwicklungsdokumentation)
   * [Nutzungsanleitung (Handbuch)](Nutzungsanleitung)
-  * [Nutzungsanleitung (Handbuch) alt](https://github.com/gdi-be/mde-deployment/blob/main/docs/handbuch.md)
+    * [Allgemeines](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#allgemeines)
+    * [Die Oberfläche und ihre Funktionen](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#die-oberfl%C3%A4che-und-ihre-funktionen)
+    * [Das Editier-Formuar](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#das-editier-formular)
+    * [Zuweisen](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#zuweisen)
+  
