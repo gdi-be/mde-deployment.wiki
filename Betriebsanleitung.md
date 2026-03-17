@@ -1,4 +1,4 @@
-# Betriebsanleitung MDE
+# Betriebsanleitung MDE (Metadateneditor)
 
 ## 1. Zweck und Geltungsbereich
 
@@ -21,7 +21,8 @@ Die Zielgruppe besteht aus technischem Betriebspersonal mit Kenntnissen in:
 - Serveradministration (Linux)
 - Podman und Compose-Betrieb
 - Keycloak-Administration
-- CI/CD und Versionsmanagement
+- Continuous Integration/Continuous Delivery (CI/CD) und
+  Versionsmanagement
 
 ## 3. Systembeschreibung
 
@@ -33,9 +34,10 @@ Die detaillierte Systembeschreibung ist separat dokumentiert:
 
 Das System besteht aus folgenden Laufzeitkomponenten:
 
-- `mde-nginx`: TLS-Terminierung und Reverse-Proxy
+- `mde-nginx`: TLS (Transport Layer Security)-Terminierung und Reverse-Proxy
 - `mde-client`: Web-Frontend
-- `mde-backend`: REST-API, Geschäftslogik, Suchindex-Anbindung,
+- `mde-backend`: REST-API (Application Programming Interface),
+  Geschäftslogik, Suchindex-Anbindung,
   Keycloak-Integration
 - `mde-keycloak`: Authentifizierung und Rollenverwaltung
 - `mde-postgres` (Test): Datenhaltung für `mde` und `keycloak`
@@ -348,8 +350,8 @@ Die Rollenbeschreibung erfolgt bewusst auf grober Ebene:
 
 - Betriebsverantwortung Infrastruktur: Hostbetrieb, Containerlaufzeit, Netz,
   TLS, Backup-Infrastruktur
-- Betriebsverantwortung IAM: Keycloak-Realm, Rollenmodell, Föderation,
-  Benutzerlebenszyklus
+- Betriebsverantwortung Identity and Access Management (IAM):
+  Keycloak-Realm, Rollenmodell, Föderation, Benutzerlebenszyklus
 - Fachadministration MDE: Kodelisten, Variablenmapping, Freigabeprozesse im
   Anwendungskontext
 - Anwenderrollen im System: `MdeAdministrator`, `MdeDataOwner`, `MdeEditor`,
@@ -403,7 +405,8 @@ Der Releaseprozess beinhaltet automatisiert:
     [Releases](https://github.com/gdi-be/mde-backend/releases)
   - `mde-client`:
     [Releases](https://github.com/gdi-be/mde-client/releases)
-- Erstellung und Veröffentlichung versionierter Container-Images in GHCR
+- Erstellung und Veröffentlichung versionierter Container-Images in der
+  GitHub Container Registry (GHCR)
   - `mde-client`:
     [GHCR](https://github.com/gdi-be/mde-client/pkgs/container/mde-client)
   - `mde-backend`:
