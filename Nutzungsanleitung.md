@@ -1,5 +1,3 @@
-# Handbuch
-
 * [Allgemeines](#allgemeines)
     * [Architektur](#architektur)
     * [Rollen](#rollen)
