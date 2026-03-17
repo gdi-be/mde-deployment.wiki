@@ -24,6 +24,10 @@ Die Zielgruppe besteht aus technischem Betriebspersonal mit Kenntnissen in:
 
 ## 3. Systembeschreibung
 
+Die detaillierte Systembeschreibung ist separat dokumentiert:
+
+- [Systembeschreibung](https://github.com/gdi-be/mde-deployment/wiki/Systembeschreibung)
+
 ### 3.1 Komponenten
 
 Das System besteht aus folgenden Laufzeitkomponenten:
