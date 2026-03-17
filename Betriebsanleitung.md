@@ -328,6 +328,7 @@ curl -k https://<HOST>/api/actuator/loggers/de.terrestris \
 - Secrets und Zugangsdaten liegen ausschließlich in Betriebsdateien, nicht im
   Quelltext.
 - Das Rollenmodell folgt dem Minimalprinzip.
+- Container werden nach Möglichkeit ohne Root-Rechte betrieben.
 
 ### 9.2 Konkrete Handlungsanweisungen und Verbote
 
