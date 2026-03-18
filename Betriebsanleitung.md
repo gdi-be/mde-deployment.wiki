@@ -111,7 +111,7 @@ bereit.
   - Nutzung einer PostgreSQL-Datenbank.
   - Speicherung von Indexdaten im Lucene-Format.
 - **Konfiguration**:
-  - Anpassbar über eine `variables.json`-Datei und Log4j2-Konfiguration.
+  - Anpassbar über eine `variables.json`-Datei, die verschiedenen `Codelisten` und Log4j2-Konfiguration.
   - Zugriff auf Zertifikate für gesicherte Verbindungen.
 - **Framework**:
   - Spring Boot
