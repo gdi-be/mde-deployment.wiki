@@ -1,6 +1,6 @@
 ### Willkommen im Wiki des Metadateneditor Berlin
 
-Hier finden sie Anleitungen zum Betrieb und zur Nutzung, sowie eine Systembeschreibung und die Entwicklungsdokumentation.
+Hier finden sie Anleitungen zum Betrieb inklusive Systembeschreibung, die Entwicklungsdokumentation sowie die Benutzeranleitung.
 
 # Dokumentation
 * [Betriebsanleitung](Betriebsanleitung)
