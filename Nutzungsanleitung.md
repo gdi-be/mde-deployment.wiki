@@ -81,6 +81,12 @@ Bei der Anmeldung am MDE wird die Rolle automatisch über die Software Keycloak 
 
 ## Die Oberfläche und ihre Funktionen
 
+### Startseite
+
+Nach Aufruf der URL zum Metadateneditor erscheint die Startseite.
+
+<img width="569" height="206" alt="login_mde" src="https://github.com/user-attachments/assets/6f93a804-5e72-4fd1-a7df-28e2818eb97c" />
+
 ### Anmeldung
 
 Der Benutzer meldet sich mit seinem Benutzernamen und Passwort am System an.
