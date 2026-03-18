@@ -27,7 +27,7 @@ Projektteile `mde-backend`, `mde-client` und `mde-deployment`.
 Der Geltungsbereich umfasst:
 
 - die Testumgebung auf Basis von `docker-compose-test.yml` (inklusive
-  bereitgestelltem GeoNetwork Open Source (GNOS) als Container
+  bereitgestelltem GeoNetwork opensource (GNOS) als Container
   `mde-gnos` und Elasticsearch als Container `mde-elasticsearch`)
 - die Produktivumgebung auf Basis von `docker-compose-prod.yml` (mit extern
   bereitgestellter GNOS-Instanz und externer PostgreSQL-Instanz)
@@ -147,23 +147,25 @@ Zugangsdaten werden ebenfalls in der `.env`-Datei konfiguriert.
 ### Datenhaltung und Datenfluss
 
 Es gibt grundsätzlich drei wesentliche Knotenpunkte, wo Daten persistiert
-werden. Dies ist massgeblich die PostgreSQL-Datenbank als führendes System. Dort
+werden. Dies ist maßgeblich die PostgreSQL-Datenbank als führendes System. Dort
 werden die erfassten oder importierten Metadaten in einer Tabelle als
 JSONB-Felder gespeichert.
 
-Um die Suche zu beschleunigen wird zusätzlich ein Lucene-Suchindex aufgebaut.
-Dieser wird zwar persistent abgespeichert, ist aber temporär, sobald die
-Anwendung (Backend) neu gestartet wird wird der Suchindex neu generiert.
+Um die Suche zu beschleunigen, wird zusätzlich ein Lucene-Suchindex aufgebaut.
+Dieser wird zwar persistent abgespeichert, ist aber temporär. Sobald die
+Anwendung (Backend) neu gestartet wird, wird der Suchindex neu generiert.
 
-Der dritte Knotenpunkt ist das Geonetwork, welches die generierten ISO-Metadaten
+Der dritte Knotenpunkt ist das GeoNetwork opensource, welches die generierten ISO-Metadaten
 persistiert.
 
 ### Datenmodell
 
-Es gibt in der DB (Datenbank) nur drei Tabellen. In `flyway_schema_history` wird
-gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
-ausgeführt wurden. In `service_deletion` wird gespeichert, welche Dienste in der
-Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW
+Es gibt in der Datenbank nur drei Tabellen. 
+
+In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
+ausgeführt wurden. 
+
+In `service_deletion` wird gespeichert, welche Dienste in der Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW
 zu löschen.
 
 Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als
