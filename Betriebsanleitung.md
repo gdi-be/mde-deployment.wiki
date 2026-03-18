@@ -1,6 +1,27 @@
 # Betriebsanleitung MDE (Metadateneditor)
 
-## 1. Zweck und Geltungsbereich
+- [Zweck und Geltungsbereich](#zweck-und-geltungsbereich)
+- [Zielgruppe](#zielgruppe)
+- [Systembeschreibung](#systembeschreibung)
+  - [Gesamtsystem](#gesamtsystem)
+  - [Reverse Proxy und SSL-Terminierung – `mde-nginx`](#reverse-proxy-und-ssl-terminierung--mde-nginx)
+  - [Benutzerauthentifizierung und -verwaltung – `mde-keycloak`](#benutzerauthentifizierung-und--verwaltung--mde-keycloak)
+  - [Geschäftslogik und Datenverarbeitung – `mde-backend`](#geschäftslogik-und-datenverarbeitung--mde-backend)
+  - [Webbasierte Benutzeroberfläche – `mde-client`](#webbasierte-benutzeroberfläche--mde-client)
+  - [Externe Komponenten](#externe-komponenten)
+  - [Datenhaltung und Datenfluss](#datenhaltung-und-datenfluss)
+  - [Datenmodell](#datenmodell)
+- [Systemvoraussetzungen](#systemvoraussetzungen)
+- [Installation und Inbetriebnahme](#installation-und-inbetriebnahme)
+- [Betrieb und Pflege](#betrieb-und-pflege)
+- [Sicherung und Wiederherstellung (Backup & Restore)](#sicherung-und-wiederherstellung-backup--restore)
+- [Monitoring und Logging](#monitoring-und-logging)
+- [Sicherheitskonzept](#sicherheitskonzept)
+- [Betriebliche Rollen und Verantwortlichkeiten](#betriebliche-rollen-und-verantwortlichkeiten)
+- [Deinstallation](#deinstallation)
+- [Build- und Releaseprozess (CI/CD)](#build--und-releaseprozess-cicd)
+
+## Zweck und Geltungsbereich
 
 Dieses Dokument beschreibt Installation, Betrieb, Pflege, Sicherung,
 Wiederherstellung und Deinstallation des Metadateneditors (MDE) auf Basis der
@@ -14,7 +35,7 @@ Der Geltungsbereich umfasst:
 - die Produktivumgebung auf Basis von `docker-compose-prod.yml` (mit extern
   bereitgestellter GNOS-Instanz und externer PostgreSQL-Instanz)
 
-## 2. Zielgruppe
+## Zielgruppe
 
 Die Zielgruppe besteht aus technischem Betriebspersonal mit Kenntnissen in:
 
@@ -24,9 +45,9 @@ Die Zielgruppe besteht aus technischem Betriebspersonal mit Kenntnissen in:
 - Continuous Integration/Continuous Delivery (CI/CD) und
   Versionsmanagement
 
-## 3. Systembeschreibung
+## Systembeschreibung
 
-### 3.1 Gesamtsystem
+### Gesamtsystem
 
 Das System arbeitet als integrierte Plattform, bei der **NGINX** als zentrales
 Gateway dient, **Keycloak** die Authentifizierung übernimmt, das **Backend** die
@@ -46,7 +67,7 @@ Daten und Diensten. Sie basiert auf einer Container-Infrastruktur, die über
 _podman_ orchestriert wird. Alle Komponenten sind containerbasiert umgesetzt.
 Die Architektur umfasst vier zentrale Komponenten:
 
-### 3.2 Reverse Proxy und SSL-Terminierung – `mde-nginx`
+### Reverse Proxy und SSL-Terminierung – `mde-nginx`
 
 Der Dienst **mde-nginx** dient als zentraler Einstiegspunkt für alle externen
 Anfragen an das System.
@@ -62,7 +83,7 @@ Anfragen an das System.
   - Externe Ports 80 (HTTP) und 443 (HTTPS) werden bereitgestellt.
   - Abhängigkeit zu den Backend-, Authentifizierungs- und Client-Diensten.
 
-### 3.3 Benutzerauthentifizierung und -verwaltung – `mde-keycloak`
+### Benutzerauthentifizierung und -verwaltung – `mde-keycloak`
 
 Der Dienst **mde-keycloak** stellt ein Identity- und Access-Management-System
 auf Basis von _Keycloak_ bereit. Keycloak selbst ist an ein externes LDAP-System
@@ -77,7 +98,7 @@ Benutzern.
   - Nutzung einer PostgreSQL-Datenbank für die Persistenz.
   - Konfiguration für Reverse Proxy-Betrieb mit definiertem Kontextpfad `/auth`.
 
-### 3.4 Geschäftslogik und Datenverarbeitung – `mde-backend`
+### Geschäftslogik und Datenverarbeitung – `mde-backend`
 
 Der Dienst **mde-backend** stellt die eigentliche Business-Logik der Anwendung
 bereit.
@@ -96,7 +117,7 @@ bereit.
 - **Framework**:
   - Spring Boot
 
-### 3.5 Webbasierte Benutzeroberfläche – `mde-client`
+### Webbasierte Benutzeroberfläche – `mde-client`
 
 Der Dienst **mde-client** stellt die grafische Benutzeroberfläche (GUI) der
 Anwendung bereit.
@@ -111,7 +132,7 @@ Anwendung bereit.
 - **Framework**:
   - SvelteKit
 
-### 3.6 Externe Komponenten
+### Externe Komponenten
 
 Das System verwendet zur Datenhaltung eine PostgreSQL-Datenbank, die extern
 bereitgestellt wird. Der Hostname, Nutzer und das Passwort werden in der
@@ -121,7 +142,7 @@ Zudem benötigt das System zur Veröffentlichung der Metadaten ein
 Geonetwork-Opensource, das ebenfalls extern bereitgestellt wird. Die
 Zugangsdaten werden ebenfalls in der `.env`-Datei konfiguriert.
 
-### 3.7 Datenhaltung und Datenfluss
+### Datenhaltung und Datenfluss
 
 Es gibt grundsätzlich drei wesentliche Knotenpunkte, wo Daten persistiert
 werden. Dies ist massgeblich die PostgreSQL-Datenbank als führendes System. Dort
@@ -135,7 +156,7 @@ Anwendung (Backend) neu gestartet wird wird der Suchindex neu generiert.
 Der dritte Knotenpunkt ist das Geonetwork, welches die generierten ISO-Metadaten
 persistiert.
 
-### 3.8 Datenmodell
+### Datenmodell
 
 Es gibt in der DB (Datenbank) nur drei Tabellen. In `flyway_schema_history` wird
 gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
@@ -154,9 +175,9 @@ Das Datenbank-Modell selbst ist hier abgebildet:
 
 ![DB](/gdi-be/mde-deployment/blob/main/docs/db.png?raw=true)
 
-## 4. Systemvoraussetzungen
+## Systemvoraussetzungen
 
-### 4.1 Infrastruktur und Betriebssystem
+### Infrastruktur und Betriebssystem
 
 - Linux-Server mit aktuellem Sicherheitsstand
 - x86_64-kompatible Laufzeitumgebung für die verwendeten Container-Images
@@ -166,7 +187,7 @@ Das Datenbank-Modell selbst ist hier abgebildet:
 - funktionierende DNS-Auflösung für interne und externe Zielsysteme
 - gültige Systemzeit (NTP-Synchronisation)
 
-### 4.2 Software und Werkzeuge
+### Software und Werkzeuge
 
 - `git`
 - `podman`
@@ -175,7 +196,7 @@ Das Datenbank-Modell selbst ist hier abgebildet:
 - `keytool` (bei Zertifikatsimport in Java-Keystores)
 - PostgreSQL-Werkzeuge (`pg_dump`, `pg_restore` bzw. `psql`) für Backup/Restore
 
-### 4.3 Netzwerk und Ports
+### Netzwerk und Ports
 
 - Eingehend: TCP 80/443 für NGINX
 - Intern im Compose-Verbund: 3000 (Client), 8080 (Backend/Keycloak/GNOS), 5432
@@ -183,7 +204,7 @@ Das Datenbank-Modell selbst ist hier abgebildet:
 - In der Produktivumgebung: Erreichbarkeit der externen PostgreSQL- und
   GNOS-Endpunkte
 
-### 4.4 Dateien und Verzeichnisse
+### Dateien und Verzeichnisse
 
 Vor dem Start liegen folgende Dateien vollständig vor:
 
@@ -200,9 +221,9 @@ Persistente Verzeichnisse sind vorhanden und beschreibbar:
 - optionale GNOS-/Elasticsearch-Datenverzeichnisse (Test)
 - `codelists`
 
-## 5. Installation und Inbetriebnahme
+## Installation und Inbetriebnahme
 
-### 5.1 Installationsablauf
+### Installationsablauf
 
 1. Das Repository `mde-deployment` liegt auf dem Zielserver im gewünschten Stand
    vor.
@@ -234,7 +255,7 @@ Weiterführende Installationshinweise sind in der Projekt-README dokumentiert:
 
 - [README](https://github.com/gdi-be/mde-deployment/blob/main/README.md)
 
-### 5.2 Keycloak-Basiskonfiguration
+### Keycloak-Basiskonfiguration
 
 Die Betriebsfähigkeit setzt folgende Keycloak-Konfiguration voraus:
 
@@ -255,7 +276,7 @@ Die Betriebsfähigkeit setzt folgende Keycloak-Konfiguration voraus:
 Für AD-Föderation gelten die in `mde-deployment/README.md` beschriebenen
 LDAP-/LDAPS-Parameter.
 
-### 5.3 Installationsprüfung
+### Installationsprüfung
 
 Die Installation gilt als abgeschlossen, wenn:
 
@@ -266,9 +287,9 @@ Die Installation gilt als abgeschlossen, wenn:
 - `https://<HOST>/auth/` erreichbar ist
 - Anmelde- und Rollenprüfung im Client erfolgreich ist
 
-## 6. Betrieb und Pflege
+## Betrieb und Pflege
 
-### 6.1 Regelbetrieb
+### Regelbetrieb
 
 - Start, Stopp und Neustart erfolgen über die eingesetzte Compose-Datei.
 - Konfigurationsänderungen an `.env`, `.client-env`, `variables.json`,
@@ -277,7 +298,7 @@ Die Installation gilt als abgeschlossen, wenn:
 - Pflege der Kodelisten erfolgt in `codelists/`; Änderungen sind unmittelbar
   Bestandteil des laufenden Systems nach Neustart der betroffenen Container.
 
-### 6.2 Updates
+### Updates
 
 Updates erfolgen durch `git pull` mit anschließendem Neustart der betroffenen
 Container.
@@ -289,7 +310,7 @@ Der Updateablauf besteht aus:
 3. Neustart der betroffenen Container.
 4. Wiederholung der Installationsprüfung gemäß Abschnitt 5.3.
 
-### 6.3 Importer-Betrieb
+### Importer-Betrieb
 
 Der Importer ist Bestandteil von `mde-backend` und wird als separates JAR
 betrieben. Der Lauf benötigt `VARIABLE_FILE` und `CODELISTS_DIR` als gültige
@@ -299,7 +320,7 @@ Die Verwendung des Importers ist in der README des Backends beschrieben:
 
 - [README](https://github.com/gdi-be/mde-backend/blob/main/README.md)
 
-### 6.4 Fehlerbehebung
+### Fehlerbehebung
 
 Typische Betriebsstörungen und zugehörige Maßnahmen:
 
@@ -322,9 +343,9 @@ keytool -import -file /tmp/localhost.crt -alias DEV \
 - Fehlt ein gültiges Zertifikat für GNOS, erfolgt der Import im Container
   `mde-backend`.
 
-## 7. Sicherung und Wiederherstellung (Backup & Restore)
+## Sicherung und Wiederherstellung (Backup & Restore)
 
-### 7.1 Sicherungsumfang
+### Sicherungsumfang
 
 Sicherungsobjekte:
 
@@ -337,7 +358,7 @@ Sicherungsobjekte:
 - NGINX-Zertifikat, Schlüssel und Konfigurationsdateien
 - `codelists/`
 
-### 7.2 Backup-Ablauf
+### Backup-Ablauf
 
 1. Es liegt ein definierter Sicherungszeitpunkt vor (vorzugsweise in einem
    wartungsarmen Zeitfenster).
@@ -359,7 +380,7 @@ tar -czf backup_files_$(date +%F).tar.gz \
   codelists .env .client-env mde-nginx
 ```
 
-### 7.3 Restore-Ablauf
+### Restore-Ablauf
 
 1. Zielsystem und Zielversion werden festgelegt.
 2. Betroffene Container sind gestoppt.
@@ -383,9 +404,9 @@ podman exec -i mde-postgres sh -lc \
 podman compose -f docker-compose-test.yml up -d
 ```
 
-## 8. Monitoring und Logging
+## Monitoring und Logging
 
-### 8.1 Monitoring-Ablauf
+### Monitoring-Ablauf
 
 Die Betriebsüberwachung umfasst:
 
@@ -397,7 +418,7 @@ Die Betriebsüberwachung umfasst:
 Bei Suchproblemen steht ein Reindex über `/search/index/initialize` zur
 Verfügung.
 
-### 8.2 Logging-Ablauf
+### Logging-Ablauf
 
 - Primärquelle ist der Container-Logstrom (`podman logs <container>`).
 - Backend-Logging wird über `mde-backend/log4j2.properties` gesteuert.
@@ -415,9 +436,9 @@ curl -k https://<HOST>/api/actuator/loggers/de.terrestris \
   -H "Content-Type: application/json"
 ```
 
-## 9. Sicherheitskonzept
+## Sicherheitskonzept
 
-### 9.1 Sicherheitsprinzipien
+### Sicherheitsprinzipien
 
 - Zugriff auf das System erfolgt ausschließlich über TLS-gesicherte Endpunkte.
 - Authentifizierung und Autorisierung erfolgen zentral über Keycloak und
@@ -427,7 +448,7 @@ curl -k https://<HOST>/api/actuator/loggers/de.terrestris \
 - Das Rollenmodell folgt dem Minimalprinzip.
 - Container werden nach Möglichkeit ohne Root-Rechte betrieben.
 
-### 9.2 Konkrete Handlungsanweisungen und Verbote
+### Konkrete Handlungsanweisungen und Verbote
 
 - Unzulässig ist die Ablage von `.env`, `.client-env`, Zertifikaten, privaten
   Schlüsseln oder Client-Secrets in öffentlichen Repositories.
@@ -439,7 +460,7 @@ curl -k https://<HOST>/api/actuator/loggers/de.terrestris \
   Client-Secrets.
 - Erforderlich ist die zeitnahe Einspielung sicherheitsrelevanter Image-Updates.
 
-## 10. Betriebliche Rollen und Verantwortlichkeiten
+## Betriebliche Rollen und Verantwortlichkeiten
 
 Die Rollenbeschreibung erfolgt bewusst auf grober Ebene:
 
@@ -452,9 +473,9 @@ Die Rollenbeschreibung erfolgt bewusst auf grober Ebene:
 - Anwenderrollen im System: `MdeAdministrator`, `MdeDataOwner`, `MdeEditor`,
   `MdeQualityAssurance`
 
-## 11. Deinstallation
+## Deinstallation
 
-### 11.1 Deinstallationsablauf
+### Deinstallationsablauf
 
 1. Es liegt eine bestätigte Stilllegungsentscheidung vor.
 2. Finale Datensicherung ist erstellt und geprüft.
@@ -479,7 +500,7 @@ außerhalb des MDE-Projekts entfernen.
 Die Entfernung persistenter Verzeichnisse erfolgt nur nach bestätigter
 Aufbewahrungs- und Löschfreigabe.
 
-## 12. Build- und Releaseprozess (CI/CD)
+## Build- und Releaseprozess (CI/CD)
 
 Für `mde-backend` und `mde-client` gelten:
 
