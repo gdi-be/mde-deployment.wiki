@@ -125,9 +125,8 @@ Anwendung bereit.
   - Darstellung der Inhalte und Funktionen des Backends im Browser.
   - Kommunikation mit dem Backend über definierte APIs.
   - Einbindung der Code-Listen und Konfigurationsvariablen.
-- **Technische Umsetzung**:
-  - Containerbasiert ausgeliefert.
-  - Konfiguration über `.env`-Datei und angebundene Volumes.
+- **Konfiguration**:
+  - erfolgt über `.env`-Datei und angebundene Volumes.
 - **Framework**:
   - SvelteKit
 
