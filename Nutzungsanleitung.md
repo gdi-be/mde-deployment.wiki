@@ -3,10 +3,11 @@
   - [Barrierearmut](#barrierearmut)
 - [Rollen](#rollen)  
 - [Die Oberfläche und ihre Funktionen](#die-oberfläche-und-ihre-funktionen)
+  - [Startseite](#startseite)
   - [Anmeldung](#anmeldung)
   - [Die Kopfzeile](#die-kopfzeile)
-  - [Breadcrumb-Navigation](#breadcrumb-navigation)
-  - [Mein Account](#mein-account)
+    - [Breadcrumb-Navigation](#breadcrumb-navigation)
+    - [Mein Account](#mein-account)
   - [Metadaten Übersicht](#metadaten-übersicht)
     - [Neuerfassung](#neuerfassung)
     - [Filter Eingabe](#filter-eingabe)
@@ -83,7 +84,7 @@ Bei der Anmeldung am MDE wird die Rolle automatisch über die Software Keycloak 
 
 ### Startseite
 
-Nach Aufruf der URL zum Metadateneditor erscheint die Startseite.
+Nach Aufruf der URL zum Metadateneditor erscheint die Startseite. Über die Schaltfläche „Anmeldung“ kann die Anmeldemaske aufgerufen werden. 
 
 <img width="569" height="206" alt="login_mde" src="https://github.com/user-attachments/assets/6f93a804-5e72-4fd1-a7df-28e2818eb97c" />
 
@@ -91,26 +92,34 @@ Nach Aufruf der URL zum Metadateneditor erscheint die Startseite.
 
 Der Benutzer meldet sich mit seinem Benutzernamen und Passwort am System an.
 
-Nach der Anmeldung wird dem Benutzer eine Begrüßungsseite angezeigt. Über den Link „Zur Metadaten Übersicht “ gelangt der Benutzer zur Übersicht aller Metadaten.
+Nach der Anmeldung wird dem Benutzer eine Begrüßungsseite angezeigt. 
+
+Über den Link „Zur Metadaten Übersicht“ gelangt der Benutzer zur Übersicht aller Metadaten, Details dazu gibt es [hier](#metadaten-übersicht).
 
 ### Die Kopfzeile
 
-Die Kopfzeile ist im MDE immer sichtbar. Sie besteht aus der Breadcrumb-Navigation, dem Titel und dem persönlichen Bereich.
+Die Kopfzeile ist im MDE immer sichtbar. Sie besteht aus einer Breadcrumb-Navigation im linken Bereich, dem Titel in der Mitte und dem persönlichen Bereich auf der rechten Seite, der über die Schaltfläche "Mein Account" aufgerufen werden kann.
 
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/header.png)
+<img width="1076" height="44" alt="kopfzeile_nach_login" src="https://github.com/user-attachments/assets/aec2799e-6c84-429b-a2ef-933eea1ecd6b" />
 
-### Breadcrumb-Navigation
+#### Breadcrumb-Navigation
 
 Die Breadcrumb-Navigation ermöglicht dem Benutzer eine direkte Navigation während der Bearbeitung von Metadaten. An erster Stelle wird das Symbol für die Begrüßungsseite angezeigt. An zweiter Stelle folgt der Link zur Übersicht der Metadaten ohne aktive Filter. Hat der Benutzer einen Metadatensatz geöffnet, wird die ID des Datensatzes als Link angezeigt. Aus der Leseansicht eines Datensatzes kann der Benutzer über diesen Link die Editieransicht des Datensatzes öffnen, sofern er über die notwendigen Berechtigungen verfügt.
 Am Ende der Breadcrumb-Navigation wird dem Benutzer durch „readonly" signalisiert, wenn er sich in der Leseansicht befindet.
 
-### Mein Account
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/header.png)
+
+#### Mein Account
 
 Oben rechts in der Kopfzeile der Oberfläche wird dem Benutzer über die Schaltfläche „Mein Account“ sein Benutzername, seine Rolle sowie die verbleibende Dauer seiner Sitzung angezeigt. Zudem hat er dort die Möglichkeit, sich vom System abzumelden.
 
 Bei jedem Speichern bzw. bei jeder Änderung der Angaben zu einem Metadatensatz wird seine Session erneuert. Dieser Mechanismus greift nach fünf Minuten Tätigkeit im MDE. Erfolgt keine aktive Tätigkeit durch eine Eingabe innerhalb der gültigen Session von 30 Minuten, wird der Benutzer vom System abgemeldet.
 
 ### Metadaten Übersicht
+
+Die Übersichtsseite ist der zentrale Einstiegspunkt für die weiteren Arbeitsschritte.
+
+<img width="1074" height="724" alt="mde_uebersicht_md" src="https://github.com/user-attachments/assets/63f3b0ea-de50-4fa4-950a-91ad9ecb04fa" />
 
 Die obere Zeile der Übersicht der Metadatensätze stellt die folgenden Funktionen zur Verfügung:
 
