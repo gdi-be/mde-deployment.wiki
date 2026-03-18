@@ -93,7 +93,7 @@ Benutzern.
   - Zentrale Benutzer- und Rollenverwaltung.
   - Authentifizierung von Nutzern und Absicherung der Schnittstellen.
   - Verwaltung von Realms, Clients und Zugriffsrichtlinien.
-- **Integration**:
+- **Konfiguration und Datenhaltung**:
   - Nutzung einer PostgreSQL-Datenbank für die Persistenz.
   - Konfiguration für Reverse Proxy-Betrieb mit definiertem Kontextpfad `/auth`.
 
