@@ -26,38 +26,133 @@ Die Zielgruppe besteht aus technischem Betriebspersonal mit Kenntnissen in:
 
 ## 3. Systembeschreibung
 
-Die detaillierte Systembeschreibung ist separat dokumentiert:
+### 3.1 Gesamtsystem
 
-- [Systembeschreibung](https://github.com/gdi-be/mde-deployment/wiki/Systembeschreibung)
+Das System arbeitet als integrierte Plattform, bei der **NGINX** als zentrales
+Gateway dient, **Keycloak** die Authentifizierung übernimmt, das **Backend** die
+Geschäftslogik ausführt und der **Client** als Benutzeroberfläche fungiert.
+Die Kommunikation zwischen den Diensten erfolgt intern über ein Docker-Netzwerk,
+während externe Zugriffe ausschließlich über den NGINX-Reverse-Proxy möglich
+sind.
+Durch diese Architektur wird eine klare Trennung von Zuständigkeiten, hohe
+Modularität und Sicherheit erreicht.
 
-### 3.1 Komponenten
+Diese Skizze veranschaulicht die Architektur des Systems:
 
-Das System besteht aus folgenden Laufzeitkomponenten:
+![A](/gdi-be/mde-deployment/blob/main/docs/architektur.png?raw=true)
 
-- `mde-nginx`: TLS (Transport Layer Security)-Terminierung und Reverse-Proxy
-- `mde-client`: Web-Frontend
-- `mde-backend`: REST-API (Application Programming Interface),
-  Geschäftslogik, Suchindex-Anbindung,
-  Keycloak-Integration
-- `mde-keycloak`: Authentifizierung und Rollenverwaltung
-- `mde-postgres` (Test): Datenhaltung für `mde` und `keycloak`
-- `mde-gnos` und `mde-elasticsearch` (Test): Katalog- und Suchdienste
+Die entwickelte Anwendung ist ein modular aufgebautes System zur Verwaltung von
+Daten und Diensten. Sie basiert auf einer Container-Infrastruktur, die über
+_podman_ orchestriert wird. Alle Komponenten sind containerbasiert umgesetzt.
+Die Architektur umfasst vier zentrale Komponenten:
 
-### 3.2 Kommunikationsbeziehungen
+### 3.2 Reverse Proxy und SSL-Terminierung – `mde-nginx`
 
-- `https://<HOST>/` leitet auf `mde-client`
-- `https://<HOST>/api/` leitet auf `mde-backend`
-- `https://<HOST>/auth/` leitet auf `mde-keycloak`
-- `https://<HOST>/geonetwork/` ist in der Testumgebung über NGINX auf `mde-gnos`
-  geroutet
+Der Dienst **mde-nginx** dient als zentraler Einstiegspunkt für alle externen
+Anfragen an das System.
 
-### 3.3 Konfigurationsquellen
+- **Aufgaben**:
+  - Routing von HTTP- und HTTPS-Anfragen an die internen Dienste.
+  - SSL-Terminierung mithilfe eines selbstsignierten Zertifikats.
+  - Weiterleitung von Requests an Backend, Client, Keycloak und GNOS (extern).
+- **Sicherheit**:
+  - HTTPS-Absicherung über selbstsigniertes Zertifikat.
+  - Healthcheck zur Überwachung der Erreichbarkeit.
+- **Kommunikation**:
+  - Externe Ports 80 (HTTP) und 443 (HTTPS) werden bereitgestellt.
+  - Abhängigkeit zu den Backend-, Authentifizierungs- und Client-Diensten.
 
-- `mde-deployment/.env` für serverseitige Container-Parameter
-- `mde-deployment/.client-env` für Client- und Auth-Parameter
-- `mde-deployment/mde-backend/variables.json` für Variablenersetzungen
-- `mde-deployment/mde-backend/log4j2.properties` für Backend-Logging
-- `mde-deployment/codelists/` für Kodelisten und Hilfeinhalte
+### 3.3 Benutzerauthentifizierung und -verwaltung – `mde-keycloak`
+
+Der Dienst **mde-keycloak** stellt ein Identity- und Access-Management-System
+auf Basis von _Keycloak_ bereit. Keycloak selbst ist an ein externes LDAP-System
+angebunden und dient zur Steuerung der Authorisierung und Verwaltung von
+Benutzern.
+
+- **Aufgaben**:
+  - Zentrale Benutzer- und Rollenverwaltung.
+  - Authentifizierung von Nutzern und Absicherung der Schnittstellen.
+  - Verwaltung von Realms, Clients und Zugriffsrichtlinien.
+- **Integration**:
+  - Nutzung einer PostgreSQL-Datenbank für die Persistenz.
+  - Konfiguration für Reverse Proxy-Betrieb mit definiertem Kontextpfad `/auth`.
+
+### 3.4 Geschäftslogik und Datenverarbeitung – `mde-backend`
+
+Der Dienst **mde-backend** stellt die eigentliche Business-Logik der Anwendung
+bereit.
+
+- **Aufgaben**:
+  - Verarbeitung von Anfragen der Clients.
+  - Zugriff auf externe Dienste (z. B. CSW-Server) zur Datenabfrage.
+  - Verwaltung von Code-Listen und variablenbasierten Konfigurationen.
+  - Integration der Authentifizierung über Keycloak.
+- **Datenhaltung**:
+  - Nutzung einer PostgreSQL-Datenbank.
+  - Speicherung von Indexdaten im Lucene-Format.
+- **Konfiguration**:
+  - Anpassbar über eine `variables.json`-Datei und Log4j2-Konfiguration.
+  - Zugriff auf Zertifikate für gesicherte Verbindungen.
+- **Framework**:
+  - Spring Boot
+
+### 3.5 Webbasierte Benutzeroberfläche – `mde-client`
+
+Der Dienst **mde-client** stellt die grafische Benutzeroberfläche (GUI) der
+Anwendung bereit.
+
+- **Aufgaben**:
+  - Darstellung der Inhalte und Funktionen des Backends im Browser.
+  - Kommunikation mit dem Backend über definierte APIs.
+  - Einbindung der Code-Listen und Konfigurationsvariablen.
+- **Technische Umsetzung**:
+  - Containerbasiert ausgeliefert.
+  - Konfiguration über `.env`-Datei und angebundene Volumes.
+- **Framework**:
+  - SvelteKit
+
+### 3.6 Externe Komponenten
+
+Das System verwendet zur Datenhaltung eine PostgreSQL-Datenbank, die extern
+bereitgestellt wird. Der Hostname, Nutzer und das Passwort werden in der
+`.env`-Datei konfiguriert.
+
+Zudem benötigt das System zur Veröffentlichung der Metadaten ein
+Geonetwork-Opensource, das ebenfalls extern bereitgestellt wird. Die
+Zugangsdaten werden ebenfalls in der `.env`-Datei konfiguriert.
+
+### 3.7 Datenhaltung und Datenfluss
+
+Es gibt grundsätzlich drei wesentliche Knotenpunkte, wo Daten persistiert
+werden. Dies ist massgeblich die PostgreSQL-Datenbank als führendes System. Dort
+werden die erfassten oder importierten Metadaten in einer Tabelle als
+JSONB-Felder gespeichert.
+
+Um die Suche zu beschleunigen wird zusätzlich ein Lucene-Suchindex aufgebaut.
+Dieser wird zwar persistent abgespeichert, ist aber temporär, sobald die
+Anwendung (Backend) neu gestartet wird wird der Suchindex neu generiert.
+
+Der dritte Knotenpunkt ist das Geonetwork, welches die generierten ISO-Metadaten
+persistiert.
+
+### 3.8 Datenmodell
+
+Es gibt in der DB (Datenbank) nur drei Tabellen. In `flyway_schema_history` wird
+gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
+ausgeführt wurden. In `service_deletion` wird gespeichert, welche Dienste in der
+Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW
+zu löschen.
+
+Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als
+JSONB-Objekte gespeichert werden. Diese sind aufgeteilt in technische, Client,
+und ISO-Metadaten. Diese sind jeweils mittels Java-Klassen modelliert. Die
+Modellierung findet sich im folgenden Diagramm:
+
+![M](/gdi-be/mde-deployment/blob/main/docs/relations.svg?raw=true)
+
+Das Datenbank-Modell selbst ist hier abgebildet:
+
+![DB](/gdi-be/mde-deployment/blob/main/docs/db.png?raw=true)
 
 ## 4. Systemvoraussetzungen
 
