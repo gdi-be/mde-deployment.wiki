@@ -1,12 +1,7 @@
 - [Allgemeines](#allgemeines)
-- [Technische Voraussetzungen für Nutzende](#technische-voraussetzungen-für-nutzende)
+  - [Technische Voraussetzungen für Nutzende](#technische-voraussetzungen-für-nutzende)
   - [Barrierearmut](#barrierearmut)
-  - [Rollen](#rollen)
-  - [Hilfe & Support](#hilfe--support)
-- [Arbeitsabläufe](#arbeitsabläufe)
-  - [Metadatensatz anlegen und bearbeiten](#metadatensatz-anlegen-und-bearbeiten)
-  - [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen)
-  - [Zuweisen](#zuweisen)
+- [Rollen](#rollen)  
 - [Die Oberfläche und ihre Funktionen](#die-oberfläche-und-ihre-funktionen)
   - [Anmeldung](#anmeldung)
   - [Die Kopfzeile](#die-kopfzeile)
@@ -18,17 +13,22 @@
     - [Statusfilter](#statusfilter)
     - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
   - [Das Editier-Formular](#das-editier-formular)
+- [Arbeitsabläufe](#arbeitsabläufe)
+  - [Metadatensatz anlegen und bearbeiten](#metadatensatz-anlegen-und-bearbeiten)
+  - [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen)
+  - [Zuweisen](#zuweisen)
 - [Glossar](#glossar)
+- [Hilfe & Support](#hilfe--support)
 
 ## Allgemeines
 
-## Technische Voraussetzungen für Nutzende
+### Technische Voraussetzungen für Nutzende
 
-Um den Metadateneditor (MDE) nutzen zu können wird ein moderner Browser benötigt:
+Um den Metadateneditor (MDE) nutzen zu können, wird ein moderner Browser benötigt:
 
-- Google Chrome (Version 146 oder höher)
 - Mozilla Firefox (Version 148 oder höher)
 - Microsoft Edge (Version 145 oder höher)
+- Google Chrome (Version 146 oder höher)
 
 JavaScript muss aktiviert sein, um die volle Funktionalität des MDE zu gewährleisten. Es wird empfohlen, die neueste Version eines der genannten Browser zu verwenden, um eine optimale Leistung und Sicherheit zu gewährleisten.
 
@@ -64,68 +64,20 @@ Folgende Funktionen unterstützen die barrierefreie Nutzung:
 
 Der Metadateneditor wurde sowohl mit automatisierten Tools als auch manuell auf Barrierearmut geprüft. Als Ergebnis kann festgehalten werden, dass der MDE mit der BITV 2.0 (Barrierefreie-Informationstechnik-Verordnung) weitestgehend vereinbar ist. Bei der Weiterentwicklung des Systems findet die BITV 2.0 weiterhin Beachtung.
 
-### Rollen
+## Rollen
 
 Folgende Rollen sind im Metadateneditor (MDE) implementiert:
 
 - Datenhaltende Stelle - DHS
+  - Die Rolle DHS kann neue Datensätze anlegen und Datensätze bearbeiten.
 - Redakteur
+  - Ein Redakteur ergänzt die Datensätze, die durch eine DHS erfasst wurden oder erfasst selbst neue Datensätze.
 - Qualitätssicherung – QS
+  - Ein Benutzer mit der Rolle QS übernimmt die Qualitätssicherung für die Datensätze.
 - Administrator
+  - Der Administrator kann alle Datensätze ändern und den Status ändern.
 
-Bei der Anmeldung am MDE wird die Rolle automatisch über die Software KeyCloak ermittelt. Der angemeldete Benutzer wird mit den Rechten seiner Rolle ausgestattet und hat somit die auf diese Rolle zugeschnittenen Rechte und Funktionen.
-
-### Hilfe & Support
-
-TODO: Ansprechpartner für Fragen und Support angeben
-
-## Arbeitsabläufe
-
-Die folgende Skizze zeigt die Arbeitsabläufe, die im MDE implementiert sind. Je nach Rolle, Berechtigungen und Status eines Metadatensatzes sind unterschiedliche Arbeitsabläufe möglich. Es ist zu beachten, dass die Arbeitsabläufe nicht strikt linear sind, sondern je nach Situation und Berechtigungen variieren können. In den meisten Fällen findet dabei eine iterative Interaktion zwischen den Rollen statt, um die Qualität der Metadatensätze zu gewährleisten.
-
-![Workflow](https://github.com/gdi-be/mde-deployment/raw/main/docs/workflow.png "Workflow")
-
-Im Folgenden werden die wichtigsten Arbeitsabläufe detailliert beschrieben.
-
-### Metadatensatz anlegen und bearbeiten
-
-Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu wird in der Übersicht der Metadatensätze die Schaltfläche „Neuerfassung“ angeklickt.
-
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
-
-Anschließend öffnet sich der Dialog zur Neuerfassung. Siehe dazu auch die Beschreibung der Funktion [Neuerfassung](#neuerfassung) weiter unten. Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Ab jetzt gleichen sich die Arbeitsabläufe [Metadatenpflegen](#metadatensatz-anlegen-und-bearbeiten) und [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen) weitestgehend, da die Bearbeitung eines neu angelegten Metadatensatzes den gleichen Funktionen und Möglichkeiten unterliegt wie die Bearbeitung eines bereits bestehenden Metadatensatzes.
-
-Ist der Datensatz vollständig ausgefüllt muss er einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, kann er von einem Redakteur veröffentlicht werden. Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Metadatenkatalog veröffentlicht.
-
-### Bestehende Metadaten pflegen
-
-Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der Übersicht der Metadatensätze geöffnet werden. Der Metadatensatz muss sich dabei im Status „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Je nach Status kann es erforderlich sein, dass der Metadatensatz zunächst einem Benutzer zugewiesen werden muss. Dies kann entweder selbst oder durch dritte passieren. Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
-
-Die Bearbeitung selbst erfolgt dann über das [Editier-Formular](#editier-formular).
-
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/formular.png)
-
-### Zuweisen
-
-Da ein Metadatensatz immer wieder von verschiedenen Benutzern bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einem Benutzer oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Benutzern gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
-
-In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten, um einen Metadatensatz einer Rolle oder einem bestimmten Benutzer zuzuweisen. Je nach Rolle des Benutzers und Status des Metadatensatzes stehen unterschiedliche Optionen zur Zuweisung zur Verfügung. Bei Betätigung der Schaltfläche „Zuweisen" öffnet sich ein Dialog, in dem die verfügbaren Optionen angezeigt werden. Dieser sieht für einen von einer DHS erstellten Datensatz wie folgt aus:
-
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen_dialog.png)
-
-Über die entsprechende Schaltfläche kann ein Metadatensatz einer Rolle oder auch einem bestimmten Benutzer der jeweiligen Rolle zugewiesen werden. Die Optionen der Zuweisung sind je nach Rolle unterschiedlich.
-
-- DHS – kann einen Metadatensatz allgemein an die Rolle Redakteur übergeben
-- Redakteur
-  - kann seine Zuordnung entfernen
-  - kann nur an einen speziellen Benutzer der Rolle DHS den Metadatensatz übergeben.
-  - kann den Metadatensatz an einen speziellen Benutzer der Rolle QS übergeben, falls es bereits Teammitglieder der Rolle QS gibt
-  - kann an die Rolle QS übergeben
-- QS
-  - kann den Metadatensatz an die Rolle Redakteur übergeben
-  - kann den Metadatensatz an einen Team-Member der Rolle Redakteur übergeben
-  - kann den Status Geprüft setzen
-- Administrator – dem Administrator stehen alle Möglichkeiten inklusive der Markierung als geprüft zur Verfügung
+Bei der Anmeldung am MDE wird die Rolle automatisch über die Software Keycloak ermittelt. Der angemeldete Benutzer wird mit den Rechten seiner Rolle ausgestattet und hat somit die auf diese Rolle zugeschnittenen Rechte und Funktionen.
 
 ## Die Oberfläche und ihre Funktionen
 
@@ -269,6 +221,53 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das Zuweisen des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
+## Arbeitsabläufe
+
+Die folgende Skizze zeigt die Arbeitsabläufe, die im MDE implementiert sind. Je nach Rolle, Berechtigungen und Status eines Metadatensatzes sind unterschiedliche Arbeitsabläufe möglich. Es ist zu beachten, dass die Arbeitsabläufe nicht strikt linear sind, sondern je nach Situation und Berechtigungen variieren können. In den meisten Fällen findet dabei eine iterative Interaktion zwischen den Rollen statt, um die Qualität der Metadatensätze zu gewährleisten.
+
+![Workflow](https://github.com/gdi-be/mde-deployment/raw/main/docs/workflow.png "Workflow")
+
+Im Folgenden werden die wichtigsten Arbeitsabläufe detailliert beschrieben.
+
+### Metadatensatz anlegen und bearbeiten
+
+Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu wird in der Übersicht der Metadatensätze die Schaltfläche „Neuerfassung“ angeklickt.
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
+
+Anschließend öffnet sich der Dialog zur Neuerfassung. Siehe dazu auch die Beschreibung der Funktion [Neuerfassung](#neuerfassung) weiter unten. Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Ab jetzt gleichen sich die Arbeitsabläufe [Metadatenpflegen](#metadatensatz-anlegen-und-bearbeiten) und [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen) weitestgehend, da die Bearbeitung eines neu angelegten Metadatensatzes den gleichen Funktionen und Möglichkeiten unterliegt wie die Bearbeitung eines bereits bestehenden Metadatensatzes.
+
+Ist der Datensatz vollständig ausgefüllt muss er einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, kann er von einem Redakteur veröffentlicht werden. Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Metadatenkatalog veröffentlicht.
+
+### Bestehende Metadaten pflegen
+
+Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der Übersicht der Metadatensätze geöffnet werden. Der Metadatensatz muss sich dabei im Status „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Je nach Status kann es erforderlich sein, dass der Metadatensatz zunächst einem Benutzer zugewiesen werden muss. Dies kann entweder selbst oder durch dritte passieren. Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
+
+Die Bearbeitung selbst erfolgt dann über das [Editier-Formular](#editier-formular).
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/formular.png)
+
+### Zuweisen
+
+Da ein Metadatensatz immer wieder von verschiedenen Benutzern bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einem Benutzer oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Benutzern gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
+
+In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten, um einen Metadatensatz einer Rolle oder einem bestimmten Benutzer zuzuweisen. Je nach Rolle des Benutzers und Status des Metadatensatzes stehen unterschiedliche Optionen zur Zuweisung zur Verfügung. Bei Betätigung der Schaltfläche „Zuweisen" öffnet sich ein Dialog, in dem die verfügbaren Optionen angezeigt werden. Dieser sieht für einen von einer DHS erstellten Datensatz wie folgt aus:
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen_dialog.png)
+
+Über die entsprechende Schaltfläche kann ein Metadatensatz einer Rolle oder auch einem bestimmten Benutzer der jeweiligen Rolle zugewiesen werden. Die Optionen der Zuweisung sind je nach Rolle unterschiedlich.
+
+- DHS – kann einen Metadatensatz allgemein an die Rolle Redakteur übergeben
+- Redakteur
+  - kann seine Zuordnung entfernen
+  - kann nur an einen speziellen Benutzer der Rolle DHS den Metadatensatz übergeben.
+  - kann den Metadatensatz an einen speziellen Benutzer der Rolle QS übergeben, falls es bereits Teammitglieder der Rolle QS gibt
+  - kann an die Rolle QS übergeben
+- QS
+  - kann den Metadatensatz an die Rolle Redakteur übergeben
+  - kann den Metadatensatz an einen Team-Member der Rolle Redakteur übergeben
+  - kann den Status Geprüft setzen
+- Administrator – dem Administrator stehen alle Möglichkeiten inklusive der Markierung als geprüft zur Verfügung 
 
 ## Glossar
 
@@ -346,3 +345,7 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 - **WMTS** – Web Map Tile Service
 - **XML** – Extensible Markup Language
 - **XSD** – XML Schema Definition
+
+### Hilfe & Support
+
+TODO: Ansprechpartner für Fragen und Support angeben
