@@ -4,11 +4,8 @@
 - [Zielgruppe](#zielgruppe)
 - [Systembeschreibung](#systembeschreibung)
   - [Gesamtsystem](#gesamtsystem)
-  - [Reverse Proxy und SSL-Terminierung – `mde-nginx`](#reverse-proxy-und-ssl-terminierung--mde-nginx)
-  - [Benutzerauthentifizierung und -verwaltung – `mde-keycloak`](#benutzerauthentifizierung-und--verwaltung--mde-keycloak)
-  - [Geschäftslogik und Datenverarbeitung – `mde-backend`](#geschäftslogik-und-datenverarbeitung--mde-backend)
-  - [Webbasierte Benutzeroberfläche – `mde-client`](#webbasierte-benutzeroberfläche--mde-client)
-  - [Externe Komponenten](#externe-komponenten)
+  - [Interne Komponenten](#interne-komponenten)
+  - [Externe Komponenten](#externe-komponenten)    
   - [Datenhaltung und Datenfluss](#datenhaltung-und-datenfluss)
   - [Datenmodell](#datenmodell)
 - [Systemvoraussetzungen](#systemvoraussetzungen)
@@ -51,7 +48,7 @@ Die Zielgruppe besteht aus technischem Betriebspersonal mit Kenntnissen in:
 
 Das System arbeitet als integrierte Plattform, bei der **NGINX** als zentrales
 Gateway dient, **Keycloak** die Authentifizierung übernimmt, das **Backend** die
-Geschäftslogik ausführt und der **Client** als Benutzeroberfläche fungiert.
+Geschäftslogik ausführt und der **Client** als Benutzeroberfläche fungiert und somit das WEB-Formular zur Verfügung stellt.
 Die Kommunikation zwischen den Diensten erfolgt intern über ein Docker-Netzwerk,
 während externe Zugriffe ausschließlich über den NGINX-Reverse-Proxy möglich
 sind.
@@ -67,7 +64,9 @@ Daten und Diensten. Sie basiert auf einer Container-Infrastruktur, die über
 _podman_ orchestriert wird. Alle Komponenten sind containerbasiert umgesetzt.
 Die Architektur umfasst vier zentrale Komponenten:
 
-### Reverse Proxy und SSL-Terminierung – `mde-nginx`
+### Interne Komponenten
+
+#### Reverse Proxy und SSL-Terminierung – `mde-nginx`
 
 Der Dienst **mde-nginx** dient als zentraler Einstiegspunkt für alle externen
 Anfragen an das System.
@@ -83,7 +82,7 @@ Anfragen an das System.
   - Externe Ports 80 (HTTP) und 443 (HTTPS) werden bereitgestellt.
   - Abhängigkeit zu den Backend-, Authentifizierungs- und Client-Diensten.
 
-### Benutzerauthentifizierung und -verwaltung – `mde-keycloak`
+#### Benutzerauthentifizierung und -verwaltung – `mde-keycloak`
 
 Der Dienst **mde-keycloak** stellt ein Identity- und Access-Management-System
 auf Basis von _Keycloak_ bereit. Keycloak selbst ist an ein externes LDAP-System
@@ -98,7 +97,7 @@ Benutzern.
   - Nutzung einer PostgreSQL-Datenbank für die Persistenz.
   - Konfiguration für Reverse Proxy-Betrieb mit definiertem Kontextpfad `/auth`.
 
-### Geschäftslogik und Datenverarbeitung – `mde-backend`
+#### Geschäftslogik und Datenverarbeitung – `mde-backend`
 
 Der Dienst **mde-backend** stellt die eigentliche Business-Logik der Anwendung
 bereit.
@@ -117,7 +116,7 @@ bereit.
 - **Framework**:
   - Spring Boot
 
-### Webbasierte Benutzeroberfläche – `mde-client`
+#### Webbasierte Benutzeroberfläche – `mde-client`
 
 Der Dienst **mde-client** stellt die grafische Benutzeroberfläche (GUI) der
 Anwendung bereit.
@@ -134,12 +133,16 @@ Anwendung bereit.
 
 ### Externe Komponenten
 
+#### Datenbank - PostgreSQL
+
 Das System verwendet zur Datenhaltung eine PostgreSQL-Datenbank, die extern
 bereitgestellt wird. Der Hostname, Nutzer und das Passwort werden in der
 `.env`-Datei konfiguriert.
 
+#### Metadatenverwaltung - GeoNetwork
+
 Zudem benötigt das System zur Veröffentlichung der Metadaten ein
-Geonetwork-Opensource, das ebenfalls extern bereitgestellt wird. Die
+GeoNetwork opensource, das ebenfalls extern bereitgestellt wird. Die
 Zugangsdaten werden ebenfalls in der `.env`-Datei konfiguriert.
 
 ### Datenhaltung und Datenfluss
