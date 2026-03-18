@@ -23,4 +23,4 @@ Hier finden sie Anleitungen zum Betrieb inklusive Systembeschreibung, die Entwic
   * [Die Oberfläche und ihre Funktionen](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#die-oberfläche-und-ihre-funktionen)
   * [Glossar](https://github.com/gdi-be/mde-deployment/wiki/Nutzungsanleitung#glossar)
 
-Eine ausführliche Beschreibung der Datenstruktur befindet sich im [Metadatenprofil](Metadatenprofil-Berlin)
+Eine ausführliche Beschreibung des ISO-Metadatenprofils sowie des Profils des Metadateneditors findet sich [hier](https://gdi-be.github.io/metadatenprofil-berlin/)
