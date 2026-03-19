@@ -165,6 +165,10 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)  | In Bearbeitung nehmen                              | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat), ist für andere Benutzer zur Bearbeitung gesperrt. |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/remove.png)  | Die Bearbeitung beenden und die Zuordnung aufheben | Der Benutzer entfernt seine Zuweisung als Bearbeiter. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für andere Benutzer der Rolle bearbeitbar.                                                                                                                                                     |
 
+Über Paging-Elemente unterhalb der Metadatenübersicht kann durch die einzelnen Seiten geblättert werden und die Anzahl der Datensätze, die pro Seite angezeigt werden sollen, verändert werden.
+
+<img width="413" height="34" alt="paging_mde" src="https://github.com/user-attachments/assets/3ef38fa6-7c2b-4bc6-b62b-7148dfc56691" />
+
 
 ### Neuerfassung
 
@@ -210,25 +214,9 @@ Hinweis: Will der Benutzer aus der Einzelansicht eines Metadatensatzes zurück a
 
 ### Metadaten-Formular
 
-Das Formular zum Editieren der Metadaten besteht aus einer Vielzahl verschiedener Formularelement-Typen. Je nach Art der Eingabe variiert der Typ und ist auf die Eingabe optimiert. Begrenzungen von Texteingaben hinsichtlich ihrer Länge werden am Formularfeld signalisiert.
+Über das Metadaten-Formular werden die Metadaten eingepflegt und bearbeitet.
 
-Eingaben werden automatisch gespeichert, sobald der Benutzer das Eingabefeld verlässt. Es ist nicht notwendig, die Eingaben manuell zu speichern. Alle Änderungen werden automatisch in der Datenbank gespeichert. Das erfolgreiche Speichern wird durch ein blaues Häkchen am rechten Rand des Eingabefeldes signalisiert.
-
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/haken.gif)
-
-Der Fortschritt wird durch Balken an den Reitern dargestellt. Je nach Vollständigkeit der Pflichtangaben wird der Fortschrittsbalken grün eingefärbt, während der Hintergrund rot ist. Dadurch lässt sich leicht erkennen, welche Angaben noch fehlen. Ein Überfahren des Balkens mit der Maus zeigt den prozentualen Erfüllungsstand der Pflichtangaben an.
-
-Fehlende Pflichtangaben oder fehlerhafte Eingaben werden im Formular selbst mit einem roten Rahmen hervorgehoben.
-
-Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden ggf. weitere Funktionen angeboten:
-
-| Icon                                                                   | Funktion                              | Beschreibung                                                                                                                   |
-| ---------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/help.png)   | Hilfe                                 | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt                         |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/copy.png)   | Kopieren                              | die Werte können in die Zwischenablage kopiert werden, um sie ggf. in andere Formulare einzufügen                              |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt1.png) | Wert aus Vorlage übernehmen           | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten des Benutzers aus den Angaben des AD bzw. KeyCloak |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt2.png) | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen                                                          |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png) | Löschen                               | es können Eingabebereiche entfernt werden, nachdem eine Sicherheitsabfrage bestätigt wurde                                     |
+<img width="1311" height="677" alt="formular" src="https://github.com/user-attachments/assets/96272b8c-28ed-45da-9f24-47f94fe1a66b" />
 
 Das Eingabeformular ist in fünf Bereiche unterteilt:
 
@@ -240,7 +228,27 @@ Das Eingabeformular ist in fünf Bereiche unterteilt:
 
 Diese werden als „Karteireiter“ unterhalb des Titels angezeigt und können dort direkt angesteuert werden. Unterhalb der Beschriftung des jeweiligen Reiters signalisiert ein Balken, inwieweit die Vollständigkeit der Angaben erreicht ist. Der Fortschrittsbalken ist grün eingefärbt, der Hintergrund rot, sodass sich leicht erkennen lässt, welche Angaben noch fehlen. Ein Überfahren des Balkens mit der Maus zeigt den prozentualen Erfüllungsstand der Pflichtangaben.
 
-Pflichtangaben sind abhängig von zuvor getätigten Angaben. So können je nach INSPIRE Relevanz oder auch Angaben zu Diensten weitere Angaben notwendig sein.
+<img width="1245" height="73" alt="fortschrittsbalken" src="https://github.com/user-attachments/assets/dc78dd48-2573-4791-a0c8-75b8e761c09c" />
+
+Das Formular besteht aus einer Vielzahl verschiedener Formularelement-Typen. Je nach Art der Eingabe variiert der Typ und ist auf die Eingabe optimiert. Begrenzungen von Texteingaben hinsichtlich ihrer Länge werden am Formularfeld signalisiert.
+
+Eingaben werden automatisch gespeichert, sobald der Benutzer das Eingabefeld verlässt. Es ist nicht notwendig, die Eingaben manuell zu speichern. Alle Änderungen werden automatisch in der Datenbank gespeichert. Das erfolgreiche Speichern wird durch ein blaues Häkchen am rechten Rand des Eingabefeldes signalisiert.
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/haken.gif)
+
+Fehlende Pflichtangaben oder fehlerhafte Eingaben werden im Formular selbst mit einem roten Rahmen hervorgehoben.
+
+<img width="1234" height="130" alt="pflichtfeld" src="https://github.com/user-attachments/assets/3fb1cec3-ac68-445e-bd52-8ad9cfd05ce2" />
+
+Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden ggf. weitere Funktionen angeboten:
+
+| Icon                                                                   | Funktion                              | Beschreibung                                                                                                                   |
+| ---------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/help.png)   | Hilfe                                 | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt                         |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/copy.png)   | Kopieren                              | die Werte können in die Zwischenablage kopiert werden, um sie ggf. in andere Formulare einzufügen                              |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt1.png) | Wert aus Vorlage übernehmen           | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten des Benutzers aus den Angaben des AD bzw. Keycloak |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt2.png) | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen                                                          |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png) | Löschen                               | es können Eingabebereiche entfernt werden, nachdem eine Sicherheitsabfrage bestätigt wurde                                     |
 
 Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeboten:
 
