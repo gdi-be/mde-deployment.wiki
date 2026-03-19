@@ -12,8 +12,8 @@
   - [Metadatensätze filtern](#metadatensätze-filtern)
   - [Metadaten-Formular](#metadaten-formular)
 - [Arbeitsabläufe](#arbeitsabläufe)
-  - [Metadatensatz anlegen und bearbeiten](#metadatensatz-anlegen-und-bearbeiten)
-  - [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen)
+  - [Neuen Metadatensatz anlegen und Metadaten einpflegen](#neuen-metadatensatz-anlegen-und-metadaten-einpflegen)
+  - [Bestehenden Metadatensatz pflegen](#bestehenden-metadatensatz-pflegen)
   - [Zuweisen](#zuweisen)
 - [Glossar](#glossar)
 - [Hilfe & Support](#hilfe--support)
@@ -178,6 +178,10 @@ Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werde
 
 Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Details zum Formular finden sich in [diesem](#metadaten-formular) Kapitel.
 
+Wurde für den neuen Metadatensatz eine Vorlage genutzt, werden ausgewählte Felder des neuen Metadatensatzes bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden. Details dazu finden sich im [Metadaten-Formular-Kapitel](#metadaten-formular).
+
+Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
+
 ### Metadatensätze filtern
 
 #### Filter Eingabe
@@ -248,6 +252,7 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das Zuweisen des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
+
 ## Arbeitsabläufe
 
 Die folgende Skizze zeigt die Arbeitsabläufe, die im MDE implementiert sind. Je nach Rolle, Berechtigungen und Status eines Metadatensatzes sind unterschiedliche Arbeitsabläufe möglich. Es ist zu beachten, dass die Arbeitsabläufe nicht strikt linear sind, sondern je nach Situation und Berechtigungen variieren können. In den meisten Fällen findet dabei eine iterative Interaktion zwischen den Rollen statt, um die Qualität der Metadatensätze zu gewährleisten.
@@ -256,31 +261,29 @@ Die folgende Skizze zeigt die Arbeitsabläufe, die im MDE implementiert sind. Je
 
 Im Folgenden werden die wichtigsten Arbeitsabläufe detailliert beschrieben.
 
-### Metadatensatz anlegen und bearbeiten
+### Neuen Metadatensatz anlegen und Metadaten einpflegen
 
-Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu wird in der Übersicht der Metadatensätze die Schaltfläche „Neuerfassung“ angeklickt.
+Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu nutzen sie die [hier](#neuerfassung) beschriebene Funktion der Neuerfassung.
 
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
+Anschließend werden im [Metadaten-Formular](#metadaten-formular) die Metadaten eingegeben.
 
+Wurde der Datensatz von der Rolle DHS angelegt, muss er im nächsten Schritt einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. 
 
+Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, geht er zurück an einen Redakteur und kann veröffentlicht werden. 
 
-Wird ein bestehender Metadatensatz übernommen, werden ausgewählte Felder bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden.
+Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Datensatz im Metadatenkatalog veröffentlicht.
 
-Ab jetzt gleichen sich die Arbeitsabläufe [Metadatenpflegen](#metadatensatz-anlegen-und-bearbeiten) und [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen) weitestgehend, da die Bearbeitung eines neu angelegten Metadatensatzes den gleichen Funktionen und Möglichkeiten unterliegt wie die Bearbeitung eines bereits bestehenden Metadatensatzes.
+### Bestehenden Metadatensatz pflegen
 
-Ist der Datensatz vollständig ausgefüllt muss er einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, kann er von einem Redakteur veröffentlicht werden. Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Metadatenkatalog veröffentlicht.
+Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der [Übersicht der Metadatensätze](#übersicht-der-metadatensätze) geöffnet werden. Der Metadatensatz muss sich dabei im [Status](#statusfilter) „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Details zum Thema Zuweisung finden sich [hier](#zuweisen).
 
-### Bestehende Metadaten pflegen
-
-Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der Übersicht der Metadatensätze geöffnet werden. Der Metadatensatz muss sich dabei im Status „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Je nach Status kann es erforderlich sein, dass der Metadatensatz zunächst einem Benutzer zugewiesen werden muss. Dies kann entweder selbst oder durch dritte passieren. Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
-
-Die Bearbeitung selbst erfolgt dann über das [Metadaten-Formular](#metadaten-formular).
+Die Pflege und Bearbeitung der Metadaten selbst erfolgt dann über das [Metadaten-Formular](#metadaten-formular).
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/formular.png)
 
 ### Zuweisen
 
-Da ein Metadatensatz immer wieder von verschiedenen Benutzern bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einem Benutzer oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Benutzern gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
+Da ein Metadatensatz dem Arbeitsablauf folgt und innerhalb des Arbeitsablaufs von verschiedenen Benutzern bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einem Benutzer oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Benutzern gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
 
 In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten, um einen Metadatensatz einer Rolle oder einem bestimmten Benutzer zuzuweisen. Je nach Rolle des Benutzers und Status des Metadatensatzes stehen unterschiedliche Optionen zur Zuweisung zur Verfügung. Bei Betätigung der Schaltfläche „Zuweisen" öffnet sich ein Dialog, in dem die verfügbaren Optionen angezeigt werden. Dieser sieht für einen von einer DHS erstellten Datensatz wie folgt aus:
 
