@@ -254,18 +254,40 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 
 | Icon                                                                           | Beschreibung                                                                                                                                                                                                       |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/kommentare.png)     | es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden. Der jeweils letzte Kommentar kann wieder gelöscht werden                                                                                      |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/kommentare.png)     | es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden. Der jeweils letzte Kommentar kann wieder gelöscht werden, Beispiel siehe [hier](#kommentare)                                                                                    |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zurueck_weiter.png) | wechselt in den jeweils nächsten oder vorhergehenden Karteireiter                                                                                                                                                  |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/download.png)       | erzeugt einen Export aller ISO-Metadatendokumente und bietet diese in einem Zip-Archiv zum Download an                                                                                                             |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus                                                                                                                             |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus, Beispiel siehe [hier](#validierung)                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das [Zuweisen](#zuweisen) des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird, Beispiel siehe [hier](#freigabe) |
 
 #### Hilfe-Funktion
 
 Klickt der Nutzer am rechten Rand des Formularfeldes auf die entsprechende Schaltfläche, so wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt.
 
 <img width="1902" height="758" alt="hilfefunktion" src="https://github.com/user-attachments/assets/8400a00d-f30f-4930-b7cd-c775d4dd8fba" />
+
+#### Kommentare
+
+Es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden.
+
+<img width="504" height="251" alt="kommentar" src="https://github.com/user-attachments/assets/9476cef0-0003-4da6-9084-b2c2aad9f544" />
+
+#### Validierung
+
+Es werden die Eingaben gegen die Testklassen der GDI-Testsuite validiert und das Ergebnis ausgegeben.
+
+<img width="567" height="986" alt="validate" src="https://github.com/user-attachments/assets/ef53f28d-e6f3-4eba-9abc-ab2c8e2e7149" />
+
+#### Freigabe
+
+Per Klick auf den Freigabe-Button öffnet sich der Dialog, mit dem die Freigabe gestartet werden kann.
+
+<img width="566" height="505" alt="freigabe1" src="https://github.com/user-attachments/assets/d98eb967-a33f-43fe-bde0-16b2a467d55b" />
+
+Nach erfolgreicher Freigabe und Veröffentlichung der Metadaten im GeoNetwork opensource können die erstellten Metadaten per Link aufgerufen werden.
+
+<img width="506" height="192" alt="freigabe2" src="https://github.com/user-attachments/assets/e4750b12-e5a8-4e8d-a1db-1bd13ed1970a" />
 
 ## Arbeitsabläufe
 
