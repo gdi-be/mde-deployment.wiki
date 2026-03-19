@@ -10,7 +10,7 @@
   - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
   - [Neuerfassung](#neuerfassung)
   - [Metadatensätze filtern](#metadatensätze-filtern)
-  - [Das Editier-Formular](#das-editier-formular)
+  - [Metadaten-Formular](#metadaten-formular)
 - [Arbeitsabläufe](#arbeitsabläufe)
   - [Metadatensatz anlegen und bearbeiten](#metadatensatz-anlegen-und-bearbeiten)
   - [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen)
@@ -170,7 +170,13 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
 
-Über die entsprechende Schaltfläche öffnet sich der Dialog zum Erfassen eines neuen Datensatzes, Details dazu finden sich [hier](#metadatensatz-anlegen-und-bearbeiten) im Kapitel zu den Arbeitsabläufen.
+Über die entsprechende Schaltfläche öffnet sich der Dialog zum Erfassen eines neuen Datensatzes:
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
+
+Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
+
+Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Details zum Formular finden sich in [diesem](#metadaten-formular) Kapitel.
 
 ### Metadatensätze filtern
 
@@ -198,10 +204,7 @@ Diese sind:
 
 Hinweis: Will der Benutzer aus der Einzelansicht eines Metadatensatzes zurück auf die Übersicht der Metadatensätze mit bereits festgelegten Filtern navigieren, kann er dies über den Zurück-Button des Browsers vornehmen. Alle Filter sind zudem in der URL als Parameter vorhanden, so dass er über die Lesezeichen-Funktion des Browsers Filterkombinationen als Lesezeichen ablegen kann.
 
-### Übersicht der Metadatensätze
-
-
-### Das Editier-Formular
+### Metadaten-Formular
 
 Das Formular zum Editieren der Metadaten besteht aus einer Vielzahl verschiedener Formularelement-Typen. Je nach Art der Eingabe variiert der Typ und ist auf die Eingabe optimiert. Begrenzungen von Texteingaben hinsichtlich ihrer Länge werden am Formularfeld signalisiert.
 
@@ -259,13 +262,7 @@ Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu w
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
 
-Anschließend öffnet sich der Dialog zur Neuerfassung: 
 
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
-
-Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
-
-Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. 
 
 Wird ein bestehender Metadatensatz übernommen, werden ausgewählte Felder bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden.
 
@@ -277,7 +274,7 @@ Ist der Datensatz vollständig ausgefüllt muss er einem Redakteur zur Bearbeitu
 
 Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der Übersicht der Metadatensätze geöffnet werden. Der Metadatensatz muss sich dabei im Status „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Je nach Status kann es erforderlich sein, dass der Metadatensatz zunächst einem Benutzer zugewiesen werden muss. Dies kann entweder selbst oder durch dritte passieren. Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
 
-Die Bearbeitung selbst erfolgt dann über das [Editier-Formular](#editier-formular).
+Die Bearbeitung selbst erfolgt dann über das [Metadaten-Formular](#metadaten-formular).
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/formular.png)
 
