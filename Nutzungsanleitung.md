@@ -5,14 +5,11 @@
 - [Die Oberfläche und ihre Funktionen](#die-oberfläche-und-ihre-funktionen)
   - [Startseite](#startseite)
   - [Anmeldung](#anmeldung)
-  - [Die Kopfzeile](#die-kopfzeile)
-    - [Breadcrumb-Navigation](#breadcrumb-navigation)
-    - [Mein Account](#mein-account)
-  - [Metadaten Übersicht](#metadaten-übersicht)
-    - [Neuerfassung](#neuerfassung)
-    - [Filter Eingabe](#filter-eingabe)
-    - [Statusfilter](#statusfilter)
-    - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
+  - [Breadcrumb-Navigation](#breadcrumb-navigation)
+  - [Mein Account](#mein-account)
+  - [Übersicht der Metadatensätze](#metadaten-übersicht)
+  - [Neuerfassung](#neuerfassung)
+  - [Metadatensätze filtern](#metadatensätze-filtern)
   - [Das Editier-Formular](#das-editier-formular)
 - [Arbeitsabläufe](#arbeitsabläufe)
   - [Metadatensatz anlegen und bearbeiten](#metadatensatz-anlegen-und-bearbeiten)
@@ -96,63 +93,39 @@ Nach der Anmeldung wird dem Benutzer eine Begrüßungsseite angezeigt.
 
 Über den Link „Zur Metadaten Übersicht“ gelangt der Benutzer zur Übersicht aller Metadaten, Details dazu gibt es [hier](#metadaten-übersicht).
 
-### Die Kopfzeile
+### Breadcrumb-Navigation
 
-Die Kopfzeile ist im MDE immer sichtbar. Sie besteht aus einer Breadcrumb-Navigation im linken Bereich, dem Titel in der Mitte und dem persönlichen Bereich auf der rechten Seite, der über die Schaltfläche "Mein Account" aufgerufen werden kann.
+In der Kopfzeile befindet sich im linken Bereich die Breadcrumb-Navigation:
 
-<img width="1076" height="44" alt="kopfzeile_nach_login" src="https://github.com/user-attachments/assets/aec2799e-6c84-429b-a2ef-933eea1ecd6b" />
+<img width="124" height="43" alt="breadcrumb1" src="https://github.com/user-attachments/assets/f04d726f-726c-4a4a-be22-5d8a42d7fd51" />
 
-#### Breadcrumb-Navigation
 
-Die Breadcrumb-Navigation ermöglicht dem Benutzer eine direkte Navigation während der Bearbeitung von Metadaten. An erster Stelle wird das Symbol für die Begrüßungsseite angezeigt. An zweiter Stelle folgt der Link zur Übersicht der Metadaten ohne aktive Filter. Hat der Benutzer einen Metadatensatz geöffnet, wird die ID des Datensatzes als Link angezeigt. Aus der Leseansicht eines Datensatzes kann der Benutzer über diesen Link die Editieransicht des Datensatzes öffnen, sofern er über die notwendigen Berechtigungen verfügt.
-Am Ende der Breadcrumb-Navigation wird dem Benutzer durch „readonly" signalisiert, wenn er sich in der Leseansicht befindet.
+Die Breadcrumb-Navigation ermöglicht dem Benutzer eine direkte Navigation während der Bearbeitung von Metadaten. 
 
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/header.png)
+An erster Stelle wird das Home-Symbol für die Begrüßungsseite angezeigt. Bei Klick springt man in diese Seite.
 
-#### Mein Account
+An zweiter Stelle folgt mit der Beschriftung "Metadaten" der Link zur Übersicht der Metadaten ohne aktive Filter. Ein Klick dorthin öffnet die [Metadatenübersicht](#metadaten-übersicht).
+
+Hat der Benutzer einen Metadatensatz geöffnet, wird die ID des Datensatzes als Link angezeigt. Am Ende der Breadcrumb-Navigation wird dem Benutzer durch „readonly" signalisiert, wenn er sich in der Leseansicht befindet. 
+
+<img width="517" height="41" alt="breadcrumb" src="https://github.com/user-attachments/assets/56eb1cfe-ac34-4abe-9e85-b4464d520b9a" />
+
+Aus der Leseansicht eines Datensatzes kann der Benutzer über den Link auf die ID per Klick die Editieransicht des Datensatzes öffnen, sofern er über die notwendigen Berechtigungen verfügt. Die „readonly"-Markierung verschwindet entsprechend im Breadcrumb-Menü.
+
+<img width="448" height="40" alt="breadcrumb_edit" src="https://github.com/user-attachments/assets/9c5fc7d1-1e32-4875-b6bd-2e61ab4307e6" />
+
+
+### Mein Account
 
 Oben rechts in der Kopfzeile der Oberfläche wird dem Benutzer über die Schaltfläche „Mein Account“ sein Benutzername, seine Rolle sowie die verbleibende Dauer seiner Sitzung angezeigt. Zudem hat er dort die Möglichkeit, sich vom System abzumelden.
 
 Bei jedem Speichern bzw. bei jeder Änderung der Angaben zu einem Metadatensatz wird seine Session erneuert. Dieser Mechanismus greift nach fünf Minuten Tätigkeit im MDE. Erfolgt keine aktive Tätigkeit durch eine Eingabe innerhalb der gültigen Session von 30 Minuten, wird der Benutzer vom System abgemeldet.
 
-### Metadaten Übersicht
+### Übersicht der Metadatensätze
 
 Die Übersichtsseite ist der zentrale Einstiegspunkt für die weiteren Arbeitsschritte.
 
 <img width="1074" height="724" alt="mde_uebersicht_md" src="https://github.com/user-attachments/assets/63f3b0ea-de50-4fa4-950a-91ad9ecb04fa" />
-
-Die obere Zeile der Übersicht der Metadatensätze stellt die folgenden Funktionen zur Verfügung:
-
-### Neuerfassung
-
-Über diesen Button öffnet sich der Dialog zum Erfassen eines neuen Datensatzes.
-
-![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
-
-Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
-
-Wird ein bestehender Metadatensatz übernommen, werden ausgewählte Felder bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden.
-
-Mit einem Klick auf den Button „Metadaten Anlegen“ öffnet sich das Formular zur Eingabe der Metadaten.
-
-### Filter Eingabe
-
-Über ein Eingabefeld kann die Anzeige der Metadatensätze eingeschränkt werden. Es wird das Vorkommen der Zeichenkette ohne Berücksichtigung von Groß- und Kleinschreibung für den Filter verwendet.
-
-### Statusfilter
-
-Je nach Rolle stehen dem Benutzer vordefinierte Filter zur Verfügung. Aktive Filter werden durch ein Häkchen markiert sowie farblich hervorgehoben. Die vordefinierten Filter variieren je nach Rolle des Benutzers.
-
-Diese sind:
-
-- **zu bearbeiten** – der Filter zeigt lediglich die Metadatensätze an, die dem Benutzer zugewiesen sind.
-- **Meine Metadaten** – es werden nur Metadatensätze angezeigt, bei denen der Benutzer im Team ist, d.h. er war bereits bei der Bearbeitung dieser Metadatensätze beteiligt
-- **Geprüft** – der Filter zeigt nur Datensätze an, die von der Rolle QS als geprüft markiert wurden
-- **jeweilige Rolle** – der Benutzer kann die Datensätze filtern, die seiner Rolle zugewiesen wurden. Dieser Filter steht der Rolle DHS nicht zur Verfügung, da die Zuweisung sich immer auf einen Benutzer bezieht.
-
-Hinweis: Will der Benutzer aus der Einzelansicht eines Metadatensatzes zurück auf die Übersicht der Metadatensätze mit bereits festgelegten Filtern navigieren, kann er dies über den Zurück-Button des Browsers vornehmen. Alle Filter sind zudem in der URL als Parameter vorhanden, so dass er über die Bookmark-Funktion des Browsers Filterkombinationen als Lesezeichen ablegen kann.
-
-### Übersicht der Metadatensätze
 
 Zunächst werden dem Benutzer alle Metadatensätze des Systems angezeigt.
 
@@ -162,7 +135,7 @@ Die Sortierung hängt hierbei von der Rolle und vom Status des Metadatensatzes a
 - alle Metadatensätze, die der Rolle des Benutzers zugeordnet sind in einer alphabetischen Sortierung über den Titel des Metadatensatzes
 - alle weiteren Metadatensätze, alphabetisch sortiert
 
-Die Metadatensätze werden als Kacheln dargestellt, und zeigen die folgenden Angaben und Funktionsbuttons, wobei letztere von der Rolle und dem Status des Datensatzes abhängig sind:
+Die Metadatensätze werden als Kacheln dargestellt und zeigen die folgenden Angaben und Funktionsbuttons, wobei letztere von der Rolle und dem Status des Datensatzes abhängig sind:
 
 - den Titel
 - das Vorschaubild als Link zur Leseansicht
@@ -191,6 +164,42 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/edit.png)    | Bearbeiten                                         | öffnet das Formular zum Editieren des Datensatzes                                                                                                                                                                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)  | In Bearbeitung nehmen                              | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat) ist für andere Benutzer zur Bearbeitung gesperrt. |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/remove.png)  | Die Bearbeitung beenden und die Zuordnung aufheben | Der Benutzer entfernt seine Zuweisung als Bearbeiter. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für andere Benutzer der Rolle bearbeitbar.                                                                                                                                                     |
+
+
+### Neuerfassung
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
+
+Über die entsprechende Schaltfläche öffnet sich der Dialog zum Erfassen eines neuen Datensatzes, Details dazu finden sich [hier](#metadatensatz-anlegen-und-bearbeiten) im Kapitel zu den Arbeitsabläufen.
+
+### Metadatensätze filtern
+
+#### Filter Eingabe
+
+Über ein Eingabefeld kann die Anzeige der Metadatensätze eingeschränkt werden. Es wird das Vorkommen der Zeichenkette ohne Berücksichtigung von Groß- und Kleinschreibung für den Filter verwendet.
+
+<img width="342" height="69" alt="suche_filter" src="https://github.com/user-attachments/assets/633c74ee-585b-4f6b-8bc7-f1a1991abb3e" />
+
+
+#### Statusfilter
+
+Je nach Rolle stehen dem Benutzer vordefinierte Filter zur Verfügung. Aktive Filter werden durch ein Häkchen markiert sowie farblich hervorgehoben. 
+
+<img width="523" height="91" alt="Statusfilter" src="https://github.com/user-attachments/assets/c8a9cef6-b876-4661-a1fb-2d030e3dc46f" />
+
+Die vordefinierten Filter variieren je nach Rolle des Benutzers.
+
+Diese sind:
+
+- **zu bearbeiten** – der Filter zeigt lediglich die Metadatensätze an, die dem Benutzer zugewiesen sind.
+- **Meine Metadaten** – es werden nur Metadatensätze angezeigt, bei denen der Benutzer im Team ist, d.h. er war bereits an der Bearbeitung dieser Metadatensätze beteiligt
+- **Geprüft** – der Filter zeigt nur Datensätze an, die von der Rolle QS als geprüft markiert wurden
+- **jeweilige Rolle** – der Benutzer kann die Datensätze filtern, die seiner Rolle zugewiesen wurden. Dieser Filter steht der Rolle DHS nicht zur Verfügung, da die Zuweisung sich immer auf einen Benutzer bezieht.
+
+Hinweis: Will der Benutzer aus der Einzelansicht eines Metadatensatzes zurück auf die Übersicht der Metadatensätze mit bereits festgelegten Filtern navigieren, kann er dies über den Zurück-Button des Browsers vornehmen. Alle Filter sind zudem in der URL als Parameter vorhanden, so dass er über die Lesezeichen-Funktion des Browsers Filterkombinationen als Lesezeichen ablegen kann.
+
+### Übersicht der Metadatensätze
+
 
 ### Das Editier-Formular
 
@@ -250,7 +259,17 @@ Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu w
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
 
-Anschließend öffnet sich der Dialog zur Neuerfassung. Siehe dazu auch die Beschreibung der Funktion [Neuerfassung](#neuerfassung) weiter unten. Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Ab jetzt gleichen sich die Arbeitsabläufe [Metadatenpflegen](#metadatensatz-anlegen-und-bearbeiten) und [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen) weitestgehend, da die Bearbeitung eines neu angelegten Metadatensatzes den gleichen Funktionen und Möglichkeiten unterliegt wie die Bearbeitung eines bereits bestehenden Metadatensatzes.
+Anschließend öffnet sich der Dialog zur Neuerfassung: 
+
+![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
+
+Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
+
+Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. 
+
+Wird ein bestehender Metadatensatz übernommen, werden ausgewählte Felder bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden.
+
+Ab jetzt gleichen sich die Arbeitsabläufe [Metadatenpflegen](#metadatensatz-anlegen-und-bearbeiten) und [Bestehende Metadaten pflegen](#bestehende-metadaten-pflegen) weitestgehend, da die Bearbeitung eines neu angelegten Metadatensatzes den gleichen Funktionen und Möglichkeiten unterliegt wie die Bearbeitung eines bereits bestehenden Metadatensatzes.
 
 Ist der Datensatz vollständig ausgefüllt muss er einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, kann er von einem Redakteur veröffentlicht werden. Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Metadatenkatalog veröffentlicht.
 
