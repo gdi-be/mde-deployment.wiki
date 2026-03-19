@@ -244,7 +244,7 @@ Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden 
 
 | Icon                                                                   | Funktion                              | Beschreibung                                                                                                                   |
 | ---------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/help.png)   | Hilfe                                 | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt                         |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/help.png)   | Hilfe                                 | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt, siehe [hier](#hilfe-funktion)                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/copy.png)   | Kopieren                              | die Werte können in die Zwischenablage kopiert werden, um sie ggf. in andere Formulare einzufügen                              |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt1.png) | Wert aus Vorlage übernehmen           | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten des Benutzers aus den Angaben des AD bzw. Keycloak |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt2.png) | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen                                                          |
@@ -260,6 +260,12 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das [Zuweisen](#zuweisen) des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird. |
+
+#### Hilfe-Funktion
+
+Klickt der Nutzer am rechten Rand des Formularfeldes auf die entsprechende Schaltfläche, so wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt.
+
+<img width="1902" height="758" alt="hilfefunktion" src="https://github.com/user-attachments/assets/8400a00d-f30f-4930-b7cd-c775d4dd8fba" />
 
 ## Arbeitsabläufe
 
