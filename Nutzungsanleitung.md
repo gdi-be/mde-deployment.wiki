@@ -299,7 +299,7 @@ In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten,
   - kann an die Rolle QS übergeben
 - QS
   - kann den Metadatensatz an die Rolle Redakteur übergeben
-  - kann den Metadatensatz an einen Team-Member der Rolle Redakteur übergeben
+  - kann den Metadatensatz an ein Teammitglied der Rolle Redakteur übergeben
   - kann den Status Geprüft setzen
 - Administrator – dem Administrator stehen alle Möglichkeiten inklusive der Markierung als geprüft zur Verfügung 
 
