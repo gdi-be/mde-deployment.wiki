@@ -7,7 +7,7 @@
   - [Anmeldung](#anmeldung)
   - [Breadcrumb-Navigation](#breadcrumb-navigation)
   - [Mein Account](#mein-account)
-  - [Übersicht der Metadatensätze](#metadaten-übersicht)
+  - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
   - [Neuerfassung](#neuerfassung)
   - [Metadatensätze filtern](#metadatensätze-filtern)
   - [Das Editier-Formular](#das-editier-formular)
@@ -91,7 +91,7 @@ Der Benutzer meldet sich mit seinem Benutzernamen und Passwort am System an.
 
 Nach der Anmeldung wird dem Benutzer eine Begrüßungsseite angezeigt. 
 
-Über den Link „Zur Metadaten Übersicht“ gelangt der Benutzer zur Übersicht aller Metadaten, Details dazu gibt es [hier](#metadaten-übersicht).
+Über den Link „Zur Metadaten Übersicht“ gelangt der Benutzer zur Übersicht aller Metadaten, Details dazu gibt es [hier](#übersicht-der-metadatensätze).
 
 ### Breadcrumb-Navigation
 
@@ -104,7 +104,7 @@ Die Breadcrumb-Navigation ermöglicht dem Benutzer eine direkte Navigation währ
 
 An erster Stelle wird das Home-Symbol für die Begrüßungsseite angezeigt. Bei Klick springt man in diese Seite.
 
-An zweiter Stelle folgt mit der Beschriftung "Metadaten" der Link zur Übersicht der Metadaten ohne aktive Filter. Ein Klick dorthin öffnet die [Metadatenübersicht](#metadaten-übersicht).
+An zweiter Stelle folgt mit der Beschriftung "Metadaten" der Link zur Übersicht der Metadaten ohne aktive Filter. Ein Klick dorthin öffnet die [Metadatenübersicht](#übersicht-der-metadatensätze).
 
 Hat der Benutzer einen Metadatensatz geöffnet, wird die ID des Datensatzes als Link angezeigt. Am Ende der Breadcrumb-Navigation wird dem Benutzer durch „readonly" signalisiert, wenn er sich in der Leseansicht befindet. 
 
@@ -162,7 +162,7 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/comment.png) | Kommentieren                                       | es öffnet sich der Dialog zum Kommentieren von Datensätzen                                                                                                                                                                                                                                                                    |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/print.png)   | Drucken                                            | öffnet die Leseansicht mit aktivierter Druckfunktion des Browsers                                                                                                                                                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/edit.png)    | Bearbeiten                                         | öffnet das Formular zum Editieren des Datensatzes                                                                                                                                                                                                                                                                             |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)  | In Bearbeitung nehmen                              | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat) ist für andere Benutzer zur Bearbeitung gesperrt. |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)  | In Bearbeitung nehmen                              | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat), ist für andere Benutzer zur Bearbeitung gesperrt. |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/remove.png)  | Die Bearbeitung beenden und die Zuordnung aufheben | Der Benutzer entfernt seine Zuweisung als Bearbeiter. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für andere Benutzer der Rolle bearbeitbar.                                                                                                                                                     |
 
 
