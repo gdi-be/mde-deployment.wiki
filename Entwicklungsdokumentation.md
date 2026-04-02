@@ -7,5 +7,5 @@ Für Details zu den einzelnen Änderungen verweisen wir auf die automatisch gene
 
 ### Entwicklungsprozess
 
-Aufgrund der Anforderungen an Wartbarkeit, Zuverlässigkeit, Sicherheit und Nutzerfreundlichkeit wurde das System modular aufgebaut, automatisiert getestet und mit klar definierten Schnittstellen zwischen mde-backend und mde-client implementiert. Details können der [Systembeschreibung](Systembeschreibung) entnommen werden. Dieser Grundaufbau wurde in den Version 1.0.0 von mde-backend und mde-client implementiert und dient als Basis für alle weiteren Entwicklungen.
+Aufgrund der Anforderungen an Wartbarkeit, Zuverlässigkeit, Sicherheit und Nutzerfreundlichkeit wurde das System modular aufgebaut, automatisiert getestet und mit klar definierten Schnittstellen zwischen mde-backend und mde-client implementiert. Details können der [Systembeschreibung](Betriebsanleitung#systembeschreibung) entnommen werden. Dieser Grundaufbau wurde in den Version 1.0.0 von mde-backend und mde-client implementiert und dient als Basis für alle weiteren Entwicklungen.
 
