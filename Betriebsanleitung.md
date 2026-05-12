@@ -198,7 +198,7 @@ Modellierung findet sich im folgenden Diagramm:
 
 ![M](/gdi-be/mde-deployment/blob/main/docs/relations.svg?raw=true)
 
-Metadaten-Feldübersicht
+Metadaten-Feldübersicht und deren Zuordnung im JSON-Schema
 
 | profileId | key                                      | Feldname / Anzeige-Titel       |
 |-----------|------------------------------------------|------------------|
