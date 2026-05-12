@@ -174,23 +174,23 @@ zu löschen.
 
 Zentral ist die Tabelle `metadata_collection`.
 
-- Die Spalte id beinhaltet die autogenerierte ID, den Primary Key, für die einzelnen Metadatensätze.
-- Die Spalte metadata_id beinhaltet die UUID des Metadatensatzes
-- Die Spalte team_member_ids beinhaltet alle Nutzer-IDs, die an der Bearbeitung des Metadatensatzes beteiligt sind
-- Die Spalte responsible_role beinhaltet die Rolle, der der Metadatensatz aktuell zugewiesen ist
-- Die Spalte client_metadata beinhaltet als JSONB die Metadaten, die für eine Client-Anwendung relevant sind und dort für die Anzeige genutzt werden könnten
-- Die Spalte iso_metadata beinhaltet als JSONB die Metadaten, die für die Erzeugung der ISO-Metadaten relevant sind
-- Die Spalte technical_metadata beinhaltet als JSONB die Metadaten, die technischer Natur sind, wie z.B. das CRS, in dem die Daten abgegeben wurden
-- Die Spalte assigned_user_id beinhaltet die Nutzer-ID des Nutzers, dem dieser Metadatensatz aktuell zugewiesen ist
-- Die Spalte created beinhaltet das Erstellungsdatum des Metadatensatzes
-- Die Spalte modified beinhaltet das Datum der letzten Änderung des Metadatensatzes
-- Die Spalte owner_id beinhaltet die Nutzer-ID des Nutzers, der den Metadatensatz angelegt hat
-- Die Spalte approved beinhaltet als true/false boolean, ob der Metadatensatz qs-geprüft ist
-- Die Spalte status beinhaltet den Status des Metadatensatzes.
+- Die Spalte `id` beinhaltet die autogenerierte ID, den Primary Key, für die einzelnen Metadatensätze.
+- Die Spalte `metadata_id` beinhaltet die UUID des Metadatensatzes
+- Die Spalte `team_member_ids` beinhaltet alle Nutzer-IDs, die an der Bearbeitung des Metadatensatzes beteiligt sind
+- Die Spalte `responsible_role` beinhaltet die Rolle, der der Metadatensatz aktuell zugewiesen ist
+- Die Spalte `client_metadata` beinhaltet als JSONB die Metadaten, die für eine Client-Anwendung relevant sind und dort für die Anzeige genutzt werden könnten
+- Die Spalte `iso_metadata` beinhaltet als JSONB die Metadaten, die für die Erzeugung der ISO-Metadaten relevant sind
+- Die Spalte `technical_metadata` beinhaltet als JSONB die Metadaten, die technischer Natur sind, wie z.B. das CRS, in dem die Daten abgegeben wurden
+- Die Spalte `assigned_user_id` beinhaltet die Nutzer-ID des Nutzers, dem dieser Metadatensatz aktuell zugewiesen ist
+- Die Spalte `created` beinhaltet das Erstellungsdatum des Metadatensatzes
+- Die Spalte `modified` beinhaltet das Datum der letzten Änderung des Metadatensatzes
+- Die Spalte `owner_id` beinhaltet die Nutzer-ID des Nutzers, der den Metadatensatz angelegt hat
+- Die Spalte `approved` beinhaltet als true/false boolean, ob der Metadatensatz qs-geprüft ist
+- Die Spalte `status` beinhaltet den Status des Metadatensatzes.
   - new: Der Datensatz ist neu angelegt
   - in edit: Der Datensatz wurde modifiziert
   - published: Der Datensatz wurde im CSW veröffentlicht
-- Die Spalte cloned_from_id beinhaltet die ID des Vorlage-Datensatzes, sofern bei der Erstellung eine Vorlage genutzt wurde
+- Die Spalte `cloned_from_id` beinhaltet die ID des Vorlage-Datensatzes, sofern bei der Erstellung eine Vorlage genutzt wurde
 
 Die Metadaten selbst sind als JSONB-Objekte gespeichert. Diese sind aufgeteilt in technische, Client,
 und ISO-Metadaten. Diese sind jeweils mittels Java-Klassen modelliert. Die
