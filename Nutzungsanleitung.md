@@ -47,7 +47,7 @@ Folgende Funktionen unterstützen die barrierefreie Nutzung:
 **Unterstützung für Screenreader**
 
 - Alle Schaltflächen und interaktive Elemente verfügen über zugängliche Namen
-- Das Fokusmanagement erleichtert die Orientierung für Screenreader-Nutzer
+- Das Fokusmanagement erleichtert die Orientierung für Screenreader-Nutzende
 - Semantisch korrekte HTML-Strukturen unterstützen assistive Technologien
 - Überschriften werden in fortlaufender Reihenfolge angezeigt und geben der Seite eine logische Struktur
 - Formularelemente sind mit beschreibenden Labels verknüpft
@@ -57,7 +57,7 @@ Folgende Funktionen unterstützen die barrierefreie Nutzung:
 
 - Kontrastreiche Gestaltung sorgt für bessere Lesbarkeit
 - Bildelemente verfügen über beschreibende alternative Texte
-- Die Zoomfunktion ist aktiviert und ermöglicht Nutzern mit eingeschränktem Sehvermögen eine Bildschirmvergrößerung
+- Die Zoomfunktion ist aktiviert und ermöglicht Nutzenden mit eingeschränktem Sehvermögen eine Bildschirmvergrößerung
 - Berührungszielbereiche haben eine ausreichende Größe und ausreichend Abstand
 
 Der Metadateneditor wurde sowohl mit automatisierten Tools als auch manuell auf Barrierearmut geprüft. Als Ergebnis kann festgehalten werden, dass der MDE mit der BITV 2.0 (Barrierefreie-Informationstechnik-Verordnung) weitestgehend vereinbar ist. Bei der Weiterentwicklung des Systems findet die BITV 2.0 weiterhin Beachtung.
@@ -67,59 +67,61 @@ Der Metadateneditor wurde sowohl mit automatisierten Tools als auch manuell auf 
 Folgende Rollen sind im Metadateneditor (MDE) implementiert:
 
 - Datenhaltende Stelle - DHS
-  - Die Rolle DHS kann neue Datensätze anlegen und Datensätze bearbeiten.
+  - Kann neue Datensätze anlegen
+  - Kann bestehende Datensätze bearbeiten
 - Redakteur
-  - Ein Redakteur ergänzt die Datensätze, die durch eine DHS erfasst wurden oder erfasst selbst neue Datensätze.
+  - Ergänzt Datensätze, die von einer DHS angelegt wurden
+  - Kann selbst neue Datensätze erfassen
 - Qualitätssicherung – QS
-  - Ein Benutzer mit der Rolle QS übernimmt die Qualitätssicherung für die Datensätze.
+  - Übernimmt die fachliche und formale Prüfung der Datensätze
 - Administrator
-  - Der Administrator kann alle Datensätze ändern und den Status ändern.
+  - Kann alle Datensätze bearbeiten
+  - Kann Statusänderungen vornehmen
 
-Bei der Anmeldung am MDE wird die Rolle automatisch über die Software Keycloak ermittelt. Der angemeldete Benutzer wird mit den Rechten seiner Rolle ausgestattet und hat somit die auf diese Rolle zugeschnittenen Rechte und Funktionen.
+Beim Anmelden am MDE wird die Rolle automatisch über die Software Keycloak ermittelt. Angemeldete Nutzende erhalten entsprechend ihrer Rolle die jeweiligen Berechtigungen und Funktionen.
 
 ## Die Oberfläche und ihre Funktionen
 
 ### Startseite
 
-Nach Aufruf der URL zum Metadateneditor erscheint die Startseite. Über die Schaltfläche „Anmeldung“ kann die Anmeldemaske aufgerufen werden. 
+Nach dem Aufruf der URL des Metadateneditors erscheint die Startseite. Über die Schaltfläche „Anmeldung“ kann die Anmeldemaske geöffnet werden.
 
 <img width="569" height="206" alt="login_mde" src="https://github.com/user-attachments/assets/6f93a804-5e72-4fd1-a7df-28e2818eb97c" />
 
 ### Anmeldung
 
-Der Benutzer meldet sich mit seinem Benutzernamen und Passwort am System an.
+Nutzende melden sich mit ihrem Benutzernamen und Passwort am System an.
 
-Nach der Anmeldung wird dem Benutzer eine Begrüßungsseite angezeigt. 
+Nach der Anmeldung wird den Nutzenden eine Begrüßungsseite angezeigt. 
 
-Über den Link „Zur Metadaten Übersicht“ gelangt der Benutzer zur Übersicht aller Metadaten, Details dazu gibt es [hier](#übersicht-der-metadatensätze).
+Über den Link „Zur Metadaten Übersicht“ gelangen die Nutzenden zur Übersicht aller Metadaten, Details dazu gibt es [hier](#übersicht-der-metadatensätze).
 
 ### Breadcrumb-Navigation
 
-In der Kopfzeile befindet sich im linken Bereich die Breadcrumb-Navigation:
+Im linken Bereich der Kopfzeile befindet sich die Breadcrumb-Navigation:
 
 <img width="124" height="43" alt="breadcrumb1" src="https://github.com/user-attachments/assets/f04d726f-726c-4a4a-be22-5d8a42d7fd51" />
 
-
-Die Breadcrumb-Navigation ermöglicht dem Benutzer eine direkte Navigation während der Bearbeitung von Metadaten. 
+Die Breadcrumb-Navigation ermöglicht den Nutzenden eine direkte Navigation während der Bearbeitung von Metadaten. 
 
 An erster Stelle wird das Home-Symbol für die Begrüßungsseite angezeigt. Bei Klick springt man in diese Seite.
 
 An zweiter Stelle folgt mit der Beschriftung "Metadaten" der Link zur Übersicht der Metadaten ohne aktive Filter. Ein Klick dorthin öffnet die [Metadatenübersicht](#übersicht-der-metadatensätze).
 
-Hat der Benutzer einen Metadatensatz geöffnet, wird die ID des Datensatzes als Link angezeigt. Am Ende der Breadcrumb-Navigation wird dem Benutzer durch „readonly" signalisiert, wenn er sich in der Leseansicht befindet. 
+Haben Nutzende einen Metadatensatz geöffnet, wird die ID des Datensatzes als Link angezeigt. Am Ende der Breadcrumb-Navigation wird dem Benutzer durch „readonly" signalisiert, wenn er sich in der Leseansicht befindet. 
 
 <img width="517" height="41" alt="breadcrumb" src="https://github.com/user-attachments/assets/56eb1cfe-ac34-4abe-9e85-b4464d520b9a" />
 
-Aus der Leseansicht eines Datensatzes kann der Benutzer über den Link auf die ID per Klick die Editieransicht des Datensatzes öffnen, sofern er über die notwendigen Berechtigungen verfügt. Die „readonly"-Markierung verschwindet entsprechend im Breadcrumb-Menü.
+Aus der Leseansicht eines Datensatzes können Nutzende über den Link auf die ID per Klick die Editieransicht des Datensatzes öffnen, sofern sie über die notwendigen Berechtigungen verfügen. Die „readonly"-Markierung verschwindet entsprechend im Breadcrumb-Menü.
 
 <img width="448" height="40" alt="breadcrumb_edit" src="https://github.com/user-attachments/assets/9c5fc7d1-1e32-4875-b6bd-2e61ab4307e6" />
 
 
 ### Mein Account
 
-Oben rechts in der Kopfzeile der Oberfläche wird dem Benutzer über die Schaltfläche „Mein Account“ sein Benutzername, seine Rolle sowie die verbleibende Dauer seiner Sitzung angezeigt. Zudem hat er dort die Möglichkeit, sich vom System abzumelden.
+Oben rechts in der Kopfzeile der Oberfläche wird den Nutzenden über die Schaltfläche „Mein Account“ der Benutzername, die Rolle sowie die verbleibende Dauer der Sitzung angezeigt. Zudem haben sie dort die Möglichkeit, sich vom System abzumelden.
 
-Bei jedem Speichern bzw. bei jeder Änderung der Angaben zu einem Metadatensatz wird seine Session erneuert. Dieser Mechanismus greift nach fünf Minuten Tätigkeit im MDE. Erfolgt keine aktive Tätigkeit durch eine Eingabe innerhalb der gültigen Session von 30 Minuten, wird der Benutzer vom System abgemeldet.
+Bei jedem Speichern bzw. bei jeder Änderung der Angaben zu einem Metadatensatz wird die Session erneuert. Dieser Mechanismus greift nach fünf Minuten Tätigkeit im MDE. Erfolgt keine aktive Tätigkeit durch eine Eingabe innerhalb der gültigen Session von 30 Minuten, werden Nutzende vom System abgemeldet.
 
 ### Übersicht der Metadatensätze
 
@@ -127,12 +129,12 @@ Die Übersichtsseite ist der zentrale Einstiegspunkt für die weiteren Arbeitssc
 
 <img width="1074" height="724" alt="mde_uebersicht_md" src="https://github.com/user-attachments/assets/63f3b0ea-de50-4fa4-950a-91ad9ecb04fa" />
 
-Zunächst werden dem Benutzer alle Metadatensätze des Systems angezeigt.
+Zunächst werden dn Nutzenden alle Metadatensätze des Systems angezeigt.
 
 Die Sortierung hängt hierbei von der Rolle und vom Status des Metadatensatzes ab.
 
-- alle Metadatensätze, die der Benutzer in Bearbeitung hat. Hierbei werden die Datensätze mit dem aktuellsten Bearbeitungsdatum priorisiert
-- alle Metadatensätze, die der Rolle des Benutzers zugeordnet sind in einer alphabetischen Sortierung über den Titel des Metadatensatzes
+- alle Metadatensätze, die Nutzende in Bearbeitung haben. Hierbei werden die Datensätze mit dem aktuellsten Bearbeitungsdatum priorisiert
+- alle Metadatensätze, die der Rolle der Nutzenden zugeordnet sind in einer alphabetischen Sortierung über den Titel des Metadatensatzes
 - alle weiteren Metadatensätze, alphabetisch sortiert
 
 Die Metadatensätze werden als Kacheln dargestellt und zeigen die folgenden Angaben und Funktionsbuttons, wobei letztere von der Rolle und dem Status des Datensatzes abhängig sind:
@@ -149,21 +151,21 @@ Die Status sind:
 
 | Icon                                                                                                                                              | Funktion                      | Beschreibung                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zu_bearbeiten.png)                                                                     | zu bearbeiten                 | der Datensatz ist bereits von dem angemeldeten Benutzer in Bearbeitung genommen worden und ist damit für andere Benutzer für eine Bearbeitung gesperrt                               |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/meine_metadaten.png)                                                                   | Meine Metadaten               | der Benutzer hat bereits an diesem Datensatz gearbeitet und ist damit im Team der Bearbeiter. Damit kann der Datensatz ihm direkt zugewiesen werden (siehe [Zuweisen](#zuweisen) von Datensätzen) |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zu_bearbeiten.png)                                                                     | zu bearbeiten                 | der Datensatz ist bereits von anderen angemeldeten Personen in Bearbeitung genommen worden und ist damit für andere Nutzende für eine Bearbeitung gesperrt                               |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/meine_metadaten.png)                                                                   | Meine Metadaten               | Nutzende haben bereits an diesem Datensatz gearbeitet und sind damit im Team der Bearbeitenden. Damit kann der Datensatz ihnen direkt zugewiesen werden (siehe [Zuweisen](#zuweisen) von Datensätzen) |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/redaktion.png) <br> ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/qs.png) | Angabe zur zugewiesenen Rolle | die dem Datensatz zur Bearbeitung zugewiesene Rolle wird für die Rollen Redaktion und QS angezeigt                                                                                   |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/geprueft.png)                                                                          | Geprüft                       | der Datensatz wurde durch die Qualitätssicherung geprüft und für die Veröffentlichung freigegeben                                                                                    |
 
-Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert. Diese variieren je nach Rolle und Berechtigungen des jeweiligen Benutzers.
+Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert. Diese variieren je nach Rolle und Berechtigungen der jeweiligen Nutzenden.
 
 | Icon                                                                    | Funktion                                           | Beschreibung                                                                                                                                                                                                                                                                                                                  |
 | ----------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png)  | Löschen                                            | je nach Berechtigung kann der Benutzer einen Datensatz löschen. Es erfolgt zunächst eine Sicherheitsabfrage, die bestätigt werden muss, um den Datensatz endgültig zu löschen.                                                                                                                                                |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png)  | Löschen                                            | je nach Berechtigung können Nutzende einen Datensatz löschen. Es erfolgt zunächst eine Sicherheitsabfrage, die bestätigt werden muss, um den Datensatz endgültig zu löschen.                                                                                                                                                |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/comment.png) | Kommentieren                                       | es öffnet sich der Dialog zum Kommentieren von Datensätzen                                                                                                                                                                                                                                                                    |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/print.png)   | Drucken                                            | öffnet die Leseansicht mit aktivierter Druckfunktion des Browsers                                                                                                                                                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/edit.png)    | Bearbeiten                                         | öffnet das Formular zum Editieren des Datensatzes                                                                                                                                                                                                                                                                             |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)  | In Bearbeitung nehmen                              | der Benutzer kann sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder seine Zuweisung entfernen, so dass ein anderer Benutzer den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich ein Benutzer zugewiesen hat (in Bearbeitung genommen hat), ist für andere Benutzer zur Bearbeitung gesperrt. |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/remove.png)  | Die Bearbeitung beenden und die Zuordnung aufheben | Der Benutzer entfernt seine Zuweisung als Bearbeiter. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für andere Benutzer der Rolle bearbeitbar.                                                                                                                                                     |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/takeup.png)  | In Bearbeitung nehmen                              | Nutzende können sich je nach Berechtigung den Datensatz zur Bearbeitung zuweisen oder ihre Zuweisung entfernen, so dass eine andere Person den Datensatz in Bearbeitung nehmen kann. Ein Datensatz, den sich eine Person zugewiesen hat (in Bearbeitung genommen hat), ist für andere Personen zur Bearbeitung gesperrt. |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/remove.png)  | Die Bearbeitung beenden und die Zuordnung aufheben | Nutzende entfernen hier ihre Zuweisung als Bearbeitende. Damit ist der Datensatz der Rolle weiterhin zugewiesen und der Datensatz für Nutzende der Rolle bearbeitbar.                                                                                                                                                     |
 
 Über Paging-Elemente unterhalb der Metadatenübersicht kann durch die einzelnen Seiten geblättert werden und die Anzahl der Datensätze, die pro Seite angezeigt werden sollen, verändert werden.
 
@@ -178,13 +180,13 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung.png)
 
-Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Der Benutzer kann einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihm eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
+Zunächst muss der Titel des neu zu erfassenden Metadatensatzes eingegeben werden. Nutzende können einen bereits bestehenden Metadatensatz als Vorlage auswählen. Dafür steht ihnen eine Suche nach Metadatensätzen zur Verfügung. Die Suche durchsucht bestehende Metadatensätze als Teil des Titels, wobei die Eingabe ohne Berücksichtigung der Groß- und Kleinschreibung gesucht wird.
 
 Nach der Eingabe des Titels und ggf. der Auswahl einer Vorlage wird mit einem Klick auf den Button „Metadaten Anlegen“ das Formular zur Eingabe der Metadaten geöffnet. Details zum Formular finden sich in [diesem](#metadaten-formular) Kapitel.
 
 Wurde für den neuen Metadatensatz eine Vorlage genutzt, werden ausgewählte Felder des neuen Metadatensatzes bereits aus der Vorlage übernommen. Weitere Felder können über einen entsprechenden Button am rechten Rand der Eingabe aus der Vorlage nachträglich übernommen werden. Details dazu finden sich im [Metadaten-Formular-Kapitel](#metadaten-formular).
 
-Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutzer zugewiesen, nämlich dem Benutzer, der den Datensatz angelegt hat. Dieser kann den Datensatz direkt bearbeiten oder auch anderen Benutzern zuweisen.
+Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einer Person zugewiesen, nämlich der nutzenden Person, die den Datensatz angelegt hat. Diese kann den Datensatz direkt bearbeiten oder auch anderen Nutzenden zuweisen.
 
 ### Metadatensätze filtern
 
@@ -197,20 +199,20 @@ Im Falle der Neuerfassung eines Metadatensatzes ist dieser bereits einem Benutze
 
 #### Statusfilter
 
-Je nach Rolle stehen dem Benutzer vordefinierte Filter zur Verfügung. Aktive Filter werden durch ein Häkchen markiert sowie farblich hervorgehoben. 
+Je nach Rolle stehen Nutzenden vordefinierte Filter zur Verfügung. Aktive Filter werden durch ein Häkchen markiert sowie farblich hervorgehoben. 
 
 <img width="523" height="91" alt="Statusfilter" src="https://github.com/user-attachments/assets/c8a9cef6-b876-4661-a1fb-2d030e3dc46f" />
 
-Die vordefinierten Filter variieren je nach Rolle des Benutzers.
+Die vordefinierten Filter variieren je nach Rolle der nutzenden Person.
 
 Diese sind:
 
-- **zu bearbeiten** – der Filter zeigt lediglich die Metadatensätze an, die dem Benutzer zugewiesen sind.
-- **Meine Metadaten** – es werden nur Metadatensätze angezeigt, bei denen der Benutzer im Team ist, d.h. er war bereits an der Bearbeitung dieser Metadatensätze beteiligt
+- **zu bearbeiten** – der Filter zeigt lediglich die Metadatensätze an, die der nutzenden Person zugewiesen sind.
+- **Meine Metadaten** – es werden nur Metadatensätze angezeigt, bei denen die nutzende Person im Team ist, d.h. sie war bereits an der Bearbeitung dieser Metadatensätze beteiligt
 - **Geprüft** – der Filter zeigt nur Datensätze an, die von der Rolle QS als geprüft markiert wurden
-- **jeweilige Rolle** – der Benutzer kann die Datensätze filtern, die seiner Rolle zugewiesen wurden. Dieser Filter steht der Rolle DHS nicht zur Verfügung, da die Zuweisung sich immer auf einen Benutzer bezieht.
+- **jeweilige Rolle** – Nutzende können die Datensätze filtern, die ihrer Rolle zugewiesen wurden. Dieser Filter steht der Rolle DHS nicht zur Verfügung, da die Zuweisung sich immer auf eine nutzende Person bezieht.
 
-Hinweis: Will der Benutzer aus der Einzelansicht eines Metadatensatzes zurück auf die Übersicht der Metadatensätze mit bereits festgelegten Filtern navigieren, kann er dies über den Zurück-Button des Browsers vornehmen. Alle Filter sind zudem in der URL als Parameter vorhanden, so dass er über die Lesezeichen-Funktion des Browsers Filterkombinationen als Lesezeichen ablegen kann.
+Hinweis: Wollen Nutzende aus der Einzelansicht eines Metadatensatzes zurück auf die Übersicht der Metadatensätze mit bereits festgelegten Filtern navigieren, können sie dies über den Zurück-Button des Browsers vornehmen. Alle Filter sind zudem in der URL als Parameter vorhanden, so dass sie über die Lesezeichen-Funktion des Browsers Filterkombinationen als Lesezeichen ablegen können.
 
 ### Metadaten-Formular
 
@@ -232,7 +234,7 @@ Diese werden als „Karteireiter“ unterhalb des Titels angezeigt und können d
 
 Das Formular besteht aus einer Vielzahl verschiedener Formularelement-Typen. Je nach Art der Eingabe variiert der Typ und ist auf die Eingabe optimiert. Begrenzungen von Texteingaben hinsichtlich ihrer Länge werden am Formularfeld signalisiert.
 
-Eingaben werden automatisch gespeichert, sobald der Benutzer das Eingabefeld verlässt. Es ist nicht notwendig, die Eingaben manuell zu speichern. Alle Änderungen werden automatisch in der Datenbank gespeichert. Das erfolgreiche Speichern wird durch ein blaues Häkchen am rechten Rand des Eingabefeldes signalisiert.
+Eingaben werden automatisch gespeichert, sobald die nutzende Person das Eingabefeld verlässt. Es ist nicht notwendig, die Eingaben manuell zu speichern. Alle Änderungen werden automatisch in der Datenbank gespeichert. Das erfolgreiche Speichern wird durch ein blaues Häkchen am rechten Rand des Eingabefeldes signalisiert.
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/haken.gif)
 
@@ -246,7 +248,7 @@ Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden 
 | ---------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/help.png)   | Hilfe                                 | am rechten Rand des Formulars wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt, siehe [hier](#hilfe-funktion)                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/copy.png)   | Kopieren                              | die Werte können in die Zwischenablage kopiert werden, um sie ggf. in andere Formulare einzufügen                              |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt1.png) | Wert aus Vorlage übernehmen           | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten des Benutzers aus den Angaben des AD bzw. Keycloak |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt1.png) | Wert aus Vorlage übernehmen           | als Eingabehilfe können ggf. Werte übernommen werden, z.B. die Kontaktdaten der nutzenden Person aus den Angaben des AD bzw. Keycloak |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/adopt2.png) | Werte aus Vorlagedatensatz übernehmen | Es werden Werte aus dem Datensatz, der als Vorlage diente, übernommen                                                          |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/delete.png) | Löschen                               | es können Eingabebereiche entfernt werden, nachdem eine Sicherheitsabfrage bestätigt wurde                                     |
 
@@ -258,12 +260,12 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zurueck_weiter.png) | wechselt in den jeweils nächsten oder vorhergehenden Karteireiter                                                                                                                                                  |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/download.png)       | erzeugt einen Export aller ISO-Metadatendokumente und bietet diese in einem Zip-Archiv zum Download an                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus, Beispiel siehe [hier](#validierung)                                                                                                                             |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das [Zuweisen](#zuweisen) des Metadatensatzes einer Rolle oder auch einem bestimmten Benutzer. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das [Zuweisen](#zuweisen) des Metadatensatzes zu einer Rolle oder auch einr bestimmten nutzenden Person. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird, Beispiel siehe [hier](#freigabe) |
 
 #### Hilfe-Funktion
 
-Klickt der Nutzer am rechten Rand des Formularfeldes auf die entsprechende Schaltfläche, so wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt.
+Klicken Nutzende am rechten Rand des Formularfeldes auf die entsprechende Schaltfläche, so wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt.
 
 <img width="1902" height="758" alt="hilfefunktion" src="https://github.com/user-attachments/assets/8400a00d-f30f-4930-b7cd-c775d4dd8fba" />
 
@@ -299,19 +301,19 @@ Im Folgenden werden die wichtigsten Arbeitsabläufe detailliert beschrieben.
 
 ### Neuen Metadatensatz anlegen und Metadaten einpflegen
 
-Sowohl DHS als auch Redakteure können einen neuen Metadatensatz anlegen. Dazu nutzen sie die [hier](#neuerfassung) beschriebene Funktion der Neuerfassung.
+Sowohl Nutzende der Rolle DHS als auch Redaktion können einen neuen Metadatensatz anlegen. Dazu nutzen sie die [hier](#neuerfassung) beschriebene Funktion der Neuerfassung.
 
 Anschließend werden im [Metadaten-Formular](#metadaten-formular) die Metadaten eingegeben.
 
-Wurde der Datensatz von der Rolle DHS angelegt, muss er im nächsten Schritt einem Redakteur zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Dieser ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an den Redakteur gegeben, um weitere Ergänzungen vorzunehmen. 
+Wurde der Datensatz von der Rolle DHS angelegt, muss er im nächsten Schritt einer nutzenden Person der Rolle Redaktion zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Diese ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an die Redaktion gegeben, um weitere Ergänzungen vorzunehmen. 
 
-Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, geht er zurück an einen Redakteur und kann veröffentlicht werden. 
+Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, geht er zurück an eine nutzende Person der Rolle Redaktion und kann veröffentlicht werden. 
 
 Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Datensatz im Metadatenkatalog veröffentlicht.
 
 ### Bestehenden Metadatensatz pflegen
 
-Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der [Übersicht der Metadatensätze](#übersicht-der-metadatensätze) geöffnet werden. Der Metadatensatz muss sich dabei im [Status](#statusfilter) „zu bearbeiten“ befinden, d.h. er muss einem Benutzer zur Bearbeitung zugewiesen sein. Details zum Thema Zuweisung finden sich [hier](#zuweisen).
+Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der [Übersicht der Metadatensätze](#übersicht-der-metadatensätze) geöffnet werden. Der Metadatensatz muss sich dabei im [Status](#statusfilter) „zu bearbeiten“ befinden, d.h. er muss einer nutzenden Person zur Bearbeitung zugewiesen sein. Details zum Thema Zuweisung finden sich [hier](#zuweisen).
 
 Die Pflege und Bearbeitung der Metadaten selbst erfolgt dann über das [Metadaten-Formular](#metadaten-formular).
 
@@ -319,19 +321,19 @@ Die Pflege und Bearbeitung der Metadaten selbst erfolgt dann über das [Metadate
 
 ### Zuweisen
 
-Da ein Metadatensatz dem Arbeitsablauf folgt und innerhalb des Arbeitsablaufs von verschiedenen Benutzern bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einem Benutzer oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Benutzern gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
+Da ein Metadatensatz dem Arbeitsablauf folgt und innerhalb des Arbeitsablaufs von verschiedenen Nutzenden bearbeitet werden kann, ist es notwendig, dass ein Metadatensatz einer nutzenden Person oder einer Rolle zugewiesen wird. Dadurch wird sichergestellt, dass der Datensatz nicht von mehreren Nutzenden gleichzeitig bearbeitet wird, was zu Konflikten führen könnte. Zudem ermöglicht die Zuweisung die Nachverfolgung der Bearbeitungshistorie eines Datensatzes.
 
-In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten, um einen Metadatensatz einer Rolle oder einem bestimmten Benutzer zuzuweisen. Je nach Rolle des Benutzers und Status des Metadatensatzes stehen unterschiedliche Optionen zur Zuweisung zur Verfügung. Bei Betätigung der Schaltfläche „Zuweisen" öffnet sich ein Dialog, in dem die verfügbaren Optionen angezeigt werden. Dieser sieht für einen von einer DHS erstellten Datensatz wie folgt aus:
+In der Fußzeile des Editier-Formulars wird die Funktion „Zuweisen" angeboten, um einen Metadatensatz einer Rolle oder einer bestimmten nutzenden Person zuzuweisen. Je nach Rolle der nutzenden Person und Status des Metadatensatzes stehen unterschiedliche Optionen zur Zuweisung zur Verfügung. Bei Betätigung der Schaltfläche „Zuweisen" öffnet sich ein Dialog, in dem die verfügbaren Optionen angezeigt werden. Dieser sieht für einen von einer DHS erstellten Datensatz wie folgt aus:
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen_dialog.png)
 
-Über die entsprechende Schaltfläche kann ein Metadatensatz einer Rolle oder auch einem bestimmten Benutzer der jeweiligen Rolle zugewiesen werden. Die Optionen der Zuweisung sind je nach Rolle unterschiedlich.
+Über die entsprechende Schaltfläche kann ein Metadatensatz einer Rolle oder auch einer bestimmten nutzenden Person der jeweiligen Rolle zugewiesen werden. Die Optionen der Zuweisung sind je nach Rolle unterschiedlich.
 
 - DHS – kann einen Metadatensatz allgemein an die Rolle Redakteur übergeben
 - Redakteur
-  - kann seine Zuordnung entfernen
-  - kann nur an einen speziellen Benutzer der Rolle DHS den Metadatensatz übergeben.
-  - kann den Metadatensatz an einen speziellen Benutzer der Rolle QS übergeben, falls es bereits Teammitglieder der Rolle QS gibt
+  - kann die Zuordnung entfernen
+  - kann nur an eine bestimmte nutzende Person der Rolle DHS den Metadatensatz übergeben.
+  - kann den Metadatensatz an eine bestimmte nutzende Person der Rolle QS übergeben, falls es bereits Teammitglieder der Rolle QS gibt
   - kann an die Rolle QS übergeben
 - QS
   - kann den Metadatensatz an die Rolle Redakteur übergeben
