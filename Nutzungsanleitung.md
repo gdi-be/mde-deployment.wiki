@@ -8,7 +8,7 @@
   - [Breadcrumb-Navigation](#breadcrumb-navigation)
   - [Mein Account](#mein-account)
   - [Übersicht der Metadatensätze](#übersicht-der-metadatensätze)
-  - [Neuerfassung](#neuerfassung)
+  - [Neuerfassung eines Metadatensatzes](#neuerfassung-eines-metadatensatzes)
   - [Metadatensätze filtern](#metadatensätze-filtern)
   - [Metadaten-Formular](#metadaten-formular)
 - [Arbeitsabläufe](#arbeitsabläufe)
@@ -131,7 +131,7 @@ Die Übersichtsseite ist der zentrale Einstiegspunkt für die weiteren Arbeitssc
 
 Zunächst werden dn Nutzenden alle Metadatensätze des Systems angezeigt.
 
-Die Sortierung hängt hierbei von der Rolle und vom Status des Metadatensatzes ab.
+Die Sortierung hängt hierbei von der Rolle und vom Status des Metadatensatzes ab. Sie werden in folgender Reihenfolge angezeigt:
 
 - alle Metadatensätze, die Nutzende in Bearbeitung haben. Hierbei werden die Datensätze mit dem aktuellsten Bearbeitungsdatum priorisiert
 - alle Metadatensätze, die der Rolle der Nutzenden zugeordnet sind in einer alphabetischen Sortierung über den Titel des Metadatensatzes
@@ -172,7 +172,7 @@ Folgende Funktionen sind über entsprechende Buttons an der Kachel implementiert
 <img width="413" height="34" alt="paging_mde" src="https://github.com/user-attachments/assets/3ef38fa6-7c2b-4bc6-b62b-7148dfc56691" />
 
 
-### Neuerfassung
+### Neuerfassung eines Metadatensatzes
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/neuerfassung_button.png)
 
@@ -261,7 +261,7 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/download.png)       | erzeugt einen Export aller ISO-Metadatendokumente und bietet diese in einem Zip-Archiv zum Download an                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/validieren.png)     | prüft die Eingaben gegen die Testklassen der GDI-Testsuite und gibt die Ergebnisse aus, Beispiel siehe [hier](#validierung)                                                                                                                             |
 | ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/zuweisen.png)       | Ermöglicht das [Zuweisen](#zuweisen) des Metadatensatzes zu einer Rolle oder auch einr bestimmten nutzenden Person. Im Falle der QS kann hier auch der Metadatensatz als geprüft markiert werden.                                         |
-| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als Metadatenkatalog veröffentlicht wird, Beispiel siehe [hier](#freigabe) |
+| ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/freigabe.png)       | Ein von der QS als geprüft markierter, vollständig ausgefüllter Metadatensatz kann veröffentlicht werden. Dies bedeutet, dass der Metadatensatz im GeoNetwork opensource als als Datensatz im Metadatenkatalog veröffentlicht wird, Beispiel siehe [hier](#freigabe) |
 
 #### Hilfe-Funktion
 
@@ -318,6 +318,12 @@ Um einen bestehenden Metadatensatz zu pflegen, muss dieser zunächst in der [Üb
 Die Pflege und Bearbeitung der Metadaten selbst erfolgt dann über das [Metadaten-Formular](#metadaten-formular).
 
 ![](https://github.com/gdi-be/mde-deployment/raw/main/docs/formular.png)
+
+Wurde der Datensatz von der Rolle DHS bearbeitet, muss er im nächsten Schritt erst wieder einer nutzenden Person der Rolle Redaktion zur Bearbeitung zugewiesen werden. Details dazu finden Sie weiter unten im Abschnitt [Zuweisen](#zuweisen). Diese ergänzt ggf. notwendige Informationen und übergibt den Datensatz anschließend an die Qualitätssicherung. Dort wird der Datensatz geprüft und ggf. zurück an die Redaktion gegeben, um weitere Ergänzungen vorzunehmen. 
+
+Sobald der Datensatz von der Qualitätssicherung als geprüft markiert wurde, geht er zurück an eine nutzende Person der Rolle Redaktion und kann veröffentlicht werden. 
+
+Sobald der Datensatz veröffentlicht ist, wird er im GeoNetwork opensource als Datensatz im Metadatenkatalog veröffentlicht.
 
 ### Zuweisen
 
