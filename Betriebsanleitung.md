@@ -160,6 +160,10 @@ persistiert.
 
 ### Datenmodell
 
+Das Datenbank-Modell selbst ist hier abgebildet:
+
+![DB](/gdi-be/mde-deployment/blob/main/docs/db.png?raw=true)
+
 Es gibt in der Datenbank nur drei Tabellen. 
 
 In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
@@ -168,29 +172,15 @@ ausgeführt wurden.
 In `service_deletion` wird gespeichert, welche Dienste in der Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW
 zu löschen.
 
-Zentral ist die Tabelle `metadata_collection`, in der die Metadaten selbst als
-JSONB-Objekte gespeichert werden. Diese sind aufgeteilt in technische, Client,
-und ISO-Metadaten. Diese sind jeweils mittels Java-Klassen modelliert. Die
-Modellierung findet sich im folgenden Diagramm:
+Zentral ist die Tabelle `metadata_collection`.
 
-![M](/gdi-be/mde-deployment/blob/main/docs/relations.svg?raw=true)
-
-Das Datenbank-Modell selbst ist hier abgebildet:
-
-![DB](/gdi-be/mde-deployment/blob/main/docs/db.png?raw=true)
-
-Die Tabelle service_deletion merkt sich für die Veröffentlichung von Metadatensätzen im Geonetwork opensource die relevanten gelöschten Dienste-Metadaten vor.
-
-Die Tabelle flyway_schema_history verwaltet die automatisierten Datenbank-Migrationen.
-
-Die Tabelle metadata_collection ist die Kerntabelle zum Vorhalten der Metadaten.
 - Die Spalte id beinhaltet die autogenerierte ID, den Primary Key, für die einzelnen Metadatensätze.
 - Die Spalte metadata_id beinhaltet die UUID des Metadatensatzes
 - Die Spalte team_member_ids beinhaltet alle Nutzer-IDs, die an der Bearbeitung des Metadatensatzes beteiligt sind
 - Die Spalte responsible_role beinhaltet die Rolle, der der Metadatensatz aktuell zugewiesen ist
-- Die Spalte client_metadata beinhaltet als JSON die Metadaten, die für eine Client-Anwendung relevant sind und dort für die Anzeige genutzt werden könnten
-- Die Spalte iso_metadata beinhaltet als JSON die Metadaten, die für die Erzeugung der ISO-Metadaten relevant sind
-- Die Spalte technical_metadata beinhaltet als JSON die Metadaten, die technischer Natur sind, wie z.B. das CRS, in dem die Daten abgegeben wurden
+- Die Spalte client_metadata beinhaltet als JSONB die Metadaten, die für eine Client-Anwendung relevant sind und dort für die Anzeige genutzt werden könnten
+- Die Spalte iso_metadata beinhaltet als JSONB die Metadaten, die für die Erzeugung der ISO-Metadaten relevant sind
+- Die Spalte technical_metadata beinhaltet als JSONB die Metadaten, die technischer Natur sind, wie z.B. das CRS, in dem die Daten abgegeben wurden
 - Die Spalte assigned_user_id beinhaltet die Nutzer-ID des Nutzers, dem dieser Metadatensatz aktuell zugewiesen ist
 - Die Spalte created beinhaltet das Erstellungsdatum des Metadatensatzes
 - Die Spalte modified beinhaltet das Datum der letzten Änderung des Metadatensatzes
@@ -201,6 +191,89 @@ Die Tabelle metadata_collection ist die Kerntabelle zum Vorhalten der Metadaten.
   - in edit: Der Datensatz wurde modifiziert
   - published: Der Datensatz wurde im CSW veröffentlicht
 - Die Spalte cloned_from_id beinhaltet die ID des Vorlage-Datensatzes, sofern bei der Erstellung eine Vorlage genutzt wurde
+
+Die Metadaten selbst sind als JSONB-Objekte gespeichert. Diese sind aufgeteilt in technische, Client,
+und ISO-Metadaten. Diese sind jeweils mittels Java-Klassen modelliert. Die
+Modellierung findet sich im folgenden Diagramm:
+
+![M](/gdi-be/mde-deployment/blob/main/docs/relations.svg?raw=true)
+
+Metadaten-Feldübersicht
+
+| profileId | key                                      | Feldname / Anzeige-Titel       |
+|-----------|------------------------------------------|------------------|
+| 1         | isoMetadata.title                        | Titel            |
+| 2         | isoMetadata.description                  | Kurzbeschreibung |
+| 4         | isoMetadata.privacy                      | Datenschutz-Einstellungen      |
+| 5         | isoMetadata.metadataProfile              | Metadaten-Typ      |
+| 6         | isoMetadata.highValueDataset             | High Value Datensatz              |
+| 7         | isoMetadata.inspireTheme                 | INSPIRE Annex Thema            |
+| 8         | isoMetadata.highValueDataCategory        | HVD-Kategorien    |
+| 9         | isoMetadata.created                      | Erstellung       |
+| 10        | isoMetadata.published                    | Veröffentlichung |
+| 11        | isoMetadata.modified                     | Aktualisierung   |
+| 12        | isoMetadata.validFrom                    | gültig ab        |
+| 24        | isoMetadata.validTo                      | gültig bis                 |
+| 13        | isoMetadata.topicCategory                | Themenkategorie        |
+| 14        | isoMetadata.maintenanceFrequency         | Pflegeintervall          |
+| 15        | isoMetadata.keywords                     | Schlagwörter     |
+| 16        | technicalMetadata.deliveredCrs           | geliefertes Koordinatensystem                 |
+| 17        | isoMetadata.crs                          | abzugebendes Koordinatensystem                 |
+| 71        | isoMetadata.extent.minx                  | Minimaler X-Wert                 |
+| 72        | isoMetadata.extent.maxx                  | Maximaler X-Wert                 |
+| 73        | isoMetadata.extent.miny                  | Minimaler Y-Wert                 |
+| 74        | isoMetadata.extent.maxy                  | Maximaler Y-Wert                 |
+| 19        | isoMetadata.pointsOfContact              | Kontaktangaben   |
+| 20        | isoMetadata.pointsOfContact.name         | Name          |
+| 21        | isoMetadata.pointsOfContact.organisation | Organisation  |
+| 22        | isoMetadata.pointsOfContact.phone        | Telefonnummer |
+| 23        | isoMetadata.pointsOfContact.email        | E-Mailadresse |
+| 25        | isoMetadata.termsOfUseId                 | Nutzungsbestimmungen               |
+| 26        | isoMetadata.termsOfUseSource             | Quelle-NB        |
+| 27        | isoMetadata.scale                        | Vergleichsmaßstab                 |
+| 28        | isoMetadata.resolutions                  | Bodenauflösung                 |
+| 29        | isoMetadata.preview                      | Vorschau         |
+| 30        | isoMetadata.contentDescription           | Inhaltliche Beschreibung                 |
+| 31        | isoMetadata.technicalDescription         | Technische Beschreibung                 |
+| 32        | isoMetadata.lineage                      | Herkunft der Daten                 |
+| 33        | isoMetadata.lineage.title                | Titel                 |
+| 34        | isoMetadata.lineage.date                 | Datum der Veröffentlichung                |
+| 35        | isoMetadata.lineage.identifier           | Identifier                 |
+| 37        | isoMetadata.valid                        | Überprüfung      |
+| 38        | isoMetadata.inspireAnnexVersion          | Schema-Version   |
+| 39        | isoMetadata.spatialRepresentationTypes   | Räumliche Darstellungsart                 |
+| 40        | isoMetadata.services                     |                  |
+| 41        | isoMetadata.contentDescriptions          | Weitere Informationen                 |
+| 42        | isoMetadata.contentDescriptions.description |   Titel               |
+| 43        | isoMetadata.contentDescriptions.code     |    Code              |
+| 44        | isoMetadata.contentDescriptions.url      |   URL               |
+| 45        | isoMetadata.services.workspace           |    Dienst-ID / Arbeitsbereich des Dienstes              |
+| 46        | isoMetadata.services.preview             |     Vorschau des Dienstes             |
+| 47        | isoMetadata.services.legendImage         |    Gesamtlegende              |
+| 75        | isoMetadata.services.legendImage.url     |    URL              |
+| 76        | isoMetadata.services.legendImage.format  |   Format               |
+| 77        | isoMetadata.services.legendImage.width   |   Breite               |
+| 78        | isoMetadata.services.legendImage.height  |   Höhe              |
+| 48        | clientMetadata.layers                    |                  |
+| 49        | clientMetadata.layers.title              |   Titel der Kartenebene               |
+| 50        | clientMetadata.layers.name               |   Name der Kartenebene               |
+| 51        | clientMetadata.layers.styleName          |    Name des Style              |
+| 52        | clientMetadata.layers.styleTitle         |    Titel des Styles              |
+| 53        | clientMetadata.layers.legendImage        |    Legende              |
+| 54        | clientMetadata.layers.shortDescription   |   Kurzbeschreibung               |
+| 55        | clientMetadata.layers.datasource         |    Ablageort der Daten              |
+| 68        | clientMetadata.layers.secondaryDatasource|   sekundäre Datenhaltung               |
+| 58        | isoMetadata.services.serviceType         |    Dienst-Typ              |
+| 59        | isoMetadata.services.title               |     Titel des Dienstes             |
+| 60        | isoMetadata.services.shortDescription    |    Kurzbeschreibung des Dienste              |
+| 56        | isoMetadata.services.featureTypes        |                  |
+| 61        | isoMetadata.services.featureTypes.title  |    Titel des FeatureTypes              |
+| 62        | isoMetadata.services.featureTypes.name   |     Name des FeatureTypes             |
+| 69        | isoMetadata.services.featureTypes.shortDescription   |     Kurzbeschreibung des FeatureTypes             |
+| 63        | isoMetadata.services.featureTypes.columns   |                  |
+| 64       | isoMetadata.services.featureTypes.columns.name   |     Attribut-Name             |
+| 65        | isoMetadata.services.featureTypes.columns.alias   |     Attribut-Alias             |
+| 66        | isoMetadata.services.featureTypes.columns.type   |     Attribut-Datentyp             |
 
 
 ## Systemvoraussetzungen
