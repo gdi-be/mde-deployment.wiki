@@ -127,7 +127,7 @@ Bei jedem Speichern bzw. bei jeder Änderung der Angaben zu einem Metadatensatz 
 
 Die Übersichtsseite ist der zentrale Einstiegspunkt für die weiteren Arbeitsschritte.
 
-<img width="1074" height="724" alt="mde_uebersicht_md" src="https://github.com/user-attachments/assets/63f3b0ea-de50-4fa4-950a-91ad9ecb04fa" />
+<img alt="mde_uebersicht_md" src="https://github.com/user-attachments/assets/63f3b0ea-de50-4fa4-950a-91ad9ecb04fa" />
 
 Zunächst werden dn Nutzenden alle Metadatensätze des Systems angezeigt.
 
@@ -218,7 +218,7 @@ Hinweis: Wollen Nutzende aus der Einzelansicht eines Metadatensatzes zurück auf
 
 Über das Metadaten-Formular werden die Metadaten eingepflegt und bearbeitet.
 
-<img width="1311" height="677" alt="formular" src="https://github.com/user-attachments/assets/96272b8c-28ed-45da-9f24-47f94fe1a66b" />
+<img alt="formular" src="https://github.com/user-attachments/assets/96272b8c-28ed-45da-9f24-47f94fe1a66b" />
 
 Das Eingabeformular ist in fünf Bereiche unterteilt:
 
@@ -230,7 +230,7 @@ Das Eingabeformular ist in fünf Bereiche unterteilt:
 
 Diese werden als „Karteireiter“ unterhalb des Titels angezeigt und können dort direkt angesteuert werden. Unterhalb der Beschriftung des jeweiligen Reiters signalisiert ein Balken, inwieweit die Vollständigkeit der Angaben erreicht ist. Der Fortschrittsbalken ist grün eingefärbt, der Hintergrund rot, sodass sich leicht erkennen lässt, welche Angaben noch fehlen. Ein Überfahren des Balkens mit der Maus zeigt den prozentualen Erfüllungsstand der Pflichtangaben.
 
-<img width="1245" height="73" alt="fortschrittsbalken" src="https://github.com/user-attachments/assets/dc78dd48-2573-4791-a0c8-75b8e761c09c" />
+<img alt="fortschrittsbalken" src="https://github.com/user-attachments/assets/dc78dd48-2573-4791-a0c8-75b8e761c09c" />
 
 Das Formular besteht aus einer Vielzahl verschiedener Formularelement-Typen. Je nach Art der Eingabe variiert der Typ und ist auf die Eingabe optimiert. Begrenzungen von Texteingaben hinsichtlich ihrer Länge werden am Formularfeld signalisiert.
 
@@ -240,7 +240,7 @@ Eingaben werden automatisch gespeichert, sobald die nutzende Person das Eingabef
 
 Fehlende Pflichtangaben oder fehlerhafte Eingaben werden im Formular selbst mit einem roten Rahmen hervorgehoben.
 
-<img width="1234" height="130" alt="pflichtfeld" src="https://github.com/user-attachments/assets/3fb1cec3-ac68-445e-bd52-8ad9cfd05ce2" />
+<img alt="pflichtfeld" src="https://github.com/user-attachments/assets/3fb1cec3-ac68-445e-bd52-8ad9cfd05ce2" />
 
 Rechts neben den Eingabefeldern oder auch links oben an Eingabebereichen werden ggf. weitere Funktionen angeboten:
 
@@ -267,29 +267,29 @@ Unterhalb des Formulars werden in einer Fußzeile die folgenden Funktionen angeb
 
 Klicken Nutzende am rechten Rand des Formularfeldes auf die entsprechende Schaltfläche, so wird eine ausführliche Hilfe zu den Angaben des Formularfeldes angezeigt.
 
-<img width="1902" height="758" alt="hilfefunktion" src="https://github.com/user-attachments/assets/8400a00d-f30f-4930-b7cd-c775d4dd8fba" />
+<img alt="hilfefunktion" src="https://github.com/user-attachments/assets/8400a00d-f30f-4930-b7cd-c775d4dd8fba" />
 
 #### Kommentare
 
 Es können Kommentare zum jeweiligen Metadatensatz hinterlegt werden.
 
-<img width="504" height="251" alt="kommentar" src="https://github.com/user-attachments/assets/9476cef0-0003-4da6-9084-b2c2aad9f544" />
+<img alt="kommentar" src="https://github.com/user-attachments/assets/9476cef0-0003-4da6-9084-b2c2aad9f544" />
 
 #### Validierung
 
 Es werden die Eingaben gegen die Testklassen der GDI-Testsuite validiert und das Ergebnis ausgegeben.
 
-<img width="567" height="986" alt="validate" src="https://github.com/user-attachments/assets/ef53f28d-e6f3-4eba-9abc-ab2c8e2e7149" />
+<img alt="validate" src="https://github.com/user-attachments/assets/ef53f28d-e6f3-4eba-9abc-ab2c8e2e7149" />
 
 #### Freigabe
 
 Per Klick auf den Freigabe-Button öffnet sich der Dialog, mit dem die Freigabe gestartet werden kann.
 
-<img width="566" height="505" alt="freigabe1" src="https://github.com/user-attachments/assets/d98eb967-a33f-43fe-bde0-16b2a467d55b" />
+<img alt="freigabe1" src="https://github.com/user-attachments/assets/d98eb967-a33f-43fe-bde0-16b2a467d55b" />
 
 Nach erfolgreicher Freigabe und Veröffentlichung der Metadaten im GeoNetwork opensource können die erstellten Metadaten per Link aufgerufen werden.
 
-<img width="506" height="192" alt="freigabe2" src="https://github.com/user-attachments/assets/e4750b12-e5a8-4e8d-a1db-1bd13ed1970a" />
+<img alt="freigabe2" src="https://github.com/user-attachments/assets/e4750b12-e5a8-4e8d-a1db-1bd13ed1970a" />
 
 ## Arbeitsabläufe
 
