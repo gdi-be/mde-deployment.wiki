@@ -178,6 +178,10 @@ Zentral ist die Tabelle `metadata_collection`.
 - Die Spalte `metadata_id` beinhaltet die UUID des Metadatensatzes
 - Die Spalte `team_member_ids` beinhaltet alle Nutzer-IDs, die an der Bearbeitung des Metadatensatzes beteiligt sind
 - Die Spalte `responsible_role` beinhaltet die Rolle, der der Metadatensatz aktuell zugewiesen ist
+  - MdeAdministrator --> Administrator
+  - MdeQualityAssurance --> Qualitätsmanagement
+  - MdeDataOwner --> Datenhaltende Stelle
+  - MdeEditor --> Redakteur
 - Die Spalte `client_metadata` beinhaltet als JSONB die Metadaten, die für eine Client-Anwendung relevant sind und dort für die Anzeige genutzt werden könnten
 - Die Spalte `iso_metadata` beinhaltet als JSONB die Metadaten, die für die Erzeugung der ISO-Metadaten relevant sind
 - Die Spalte `technical_metadata` beinhaltet als JSONB die Metadaten, die technischer Natur sind, wie z.B. das CRS, in dem die Daten abgegeben wurden
