@@ -169,8 +169,7 @@ Es gibt in der Datenbank nur drei Tabellen.
 In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
 ausgeführt wurden. 
 
-In `service_deletion` wird gespeichert, welche Dienste in der Editierung gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW
-zu löschen.
+In `service_deletion` wird gespeichert, welche Dienste aus Metadatensätzen bei der Editierung im Metadaten-Editor gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW bzw. im Geonetwork zu löschen.
 
 Zentral ist die Tabelle `metadata_collection`.
 
