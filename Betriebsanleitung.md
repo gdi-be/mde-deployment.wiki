@@ -11,6 +11,7 @@
 - [Systemvoraussetzungen](#systemvoraussetzungen)
 - [Installation und Inbetriebnahme](#installation-und-inbetriebnahme)
 - [Betrieb und Pflege](#betrieb-und-pflege)
+- [Konfiguration per Codelisten](#konfiguration-per-codelisten)
 - [Sicherung und Wiederherstellung (Backup & Restore)](#sicherung-und-wiederherstellung-backup--restore)
 - [Monitoring und Logging](#monitoring-und-logging)
 - [Sicherheitskonzept](#sicherheitskonzept)
@@ -111,7 +112,7 @@ bereit.
   - Nutzung einer PostgreSQL-Datenbank.
   - Speicherung von Indexdaten im Lucene-Format.
 - **Konfiguration**:
-  - Anpassbar über eine `variables.json`-Datei, die verschiedenen `Codelisten` und Log4j2-Konfiguration.
+  - Anpassbar über eine `variables.json`-Datei, die verschiedenen `Codelisten` (siehe auch [hier](#konfiguration-per-codelisten)) und Log4j2-Konfiguration.
   - Zugriff auf Zertifikate für gesicherte Verbindungen.
 - **Framework**:
   - Spring Boot
@@ -399,8 +400,8 @@ Die Installation gilt als abgeschlossen, wenn:
 - Konfigurationsänderungen an `.env`, `.client-env`, `variables.json`,
   `log4j2.properties` oder NGINX-Konfiguration werden durch Containerneustart
   wirksam.
-- Pflege der Kodelisten erfolgt in `codelists/`; Änderungen sind unmittelbar
-  Bestandteil des laufenden Systems nach Neustart der betroffenen Container.
+- Pflege der Codelisten erfolgt in `codelists/`; Änderungen sind unmittelbar
+  Bestandteil des laufenden Systems nach Neustart der betroffenen Container (siehe auch [hier](#konfiguration-per-codelisten))
 
 ### Updates
 
@@ -436,6 +437,14 @@ keytool -import -file /tmp/localhost.crt -alias DEV \
   Container `mde-keycloak`.
 - Fehlt ein gültiges Zertifikat für GNOS, erfolgt der Import im Container
   `mde-backend`.
+
+## Konfiguration per Codelisten
+
+Der Metadaten-Editor nutzt Codelisten im YAML-Format zur fachlichen Konfiguration. Über Codelisten ist es möglich, anwendungsspezifische Einstellungen vorzunehmen, ohne Änderungen am Quellcode durchführen zu müssen.
+
+Die Codelisten liegen im Repository `mde-deployment`: https://github.com/gdi-be/mde-deployment/tree/main/codelists 
+Die Konfigurationshinweise sind den dort hinterliegten entsprechenden README.md-Dateien zu entnehmen.
+
 
 ## Sicherung und Wiederherstellung (Backup & Restore)
 
