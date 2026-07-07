@@ -414,16 +414,6 @@ Der Updateablauf besteht aus:
 3. Neustart der betroffenen Container.
 4. Wiederholung der Installationsprüfung gemäß Abschnitt 5.3.
 
-### Importer-Betrieb
-
-Der Importer ist Bestandteil von `mde-backend` und wird als separates JAR
-betrieben. Der Lauf benötigt `VARIABLE_FILE` und `CODELISTS_DIR` als gültige
-Umgebungsvariablen sowie Zugriff auf die Ziel-Datenbank.
-
-Die Verwendung des Importers ist in der README des Backends beschrieben:
-
-- [README](https://github.com/gdi-be/mde-backend/blob/main/README.md)
-
 ### Fehlerbehebung
 
 Typische Betriebsstörungen und zugehörige Maßnahmen:
