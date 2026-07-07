@@ -170,7 +170,7 @@ Es gibt in der Datenbank nur drei Tabellen.
 In `flyway_schema_history` wird gespeichert, welche Datenbank-Migrationen in der entsprechenden Instanz bereits
 ausgeführt wurden. 
 
-In `service_deletion` wird gespeichert, welche Dienste aus Metadatensätzen bei der Editierung im Metadaten-Editor gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW bzw. im Geonetwork zu löschen.
+In `service_deletion` wird gespeichert, welche Dienste aus Metadatensätzen bei der Editierung im Metadateneditor gelöscht wurden, um sie im Fall der Neu-Veröffentlichung auch im CSW bzw. im Geonetwork zu löschen.
 
 Zentral ist die Tabelle `metadata_collection`.
 
@@ -440,7 +440,7 @@ keytool -import -file /tmp/localhost.crt -alias DEV \
 
 ## Konfiguration per Codelisten
 
-Der Metadaten-Editor nutzt Codelisten im YAML-Format zur fachlichen Konfiguration. Über Codelisten ist es möglich, anwendungsspezifische Einstellungen vorzunehmen, ohne Änderungen am Quellcode durchführen zu müssen.
+Der Metadateneditor nutzt Codelisten im YAML-Format zur fachlichen Konfiguration. Über Codelisten ist es möglich, anwendungsspezifische Einstellungen vorzunehmen, ohne Änderungen am Quellcode durchführen zu müssen.
 
 Die Codelisten liegen im Repository `mde-deployment`: https://github.com/gdi-be/mde-deployment/tree/main/codelists 
 Die Konfigurationshinweise sind den dort hinterliegten entsprechenden README.md-Dateien zu entnehmen.
