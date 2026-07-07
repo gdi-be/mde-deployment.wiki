@@ -22,7 +22,7 @@
 
 Dieses Dokument beschreibt Installation, Betrieb, Pflege, Sicherung,
 Wiederherstellung und Deinstallation des Metadateneditors (MDE) auf Basis der
-Projektteile `mde-backend`, `mde-client` und `mde-deployment`.
+beteiligten Komponenten.
 
 Der Geltungsbereich umfasst:
 
