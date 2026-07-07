@@ -10,6 +10,7 @@ Hier finden sie Anleitungen zum Betrieb inklusive Systembeschreibung, die Entwic
   * [Systemvoraussetzungen](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#systemvoraussetzungen)
   * [Installation und Inbetriebnahme](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#installation-und-inbetriebnahme)
   * [Betrieb und Pflege](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#betrieb-und-pflege)
+  * [Konfiguration per Codelisten](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#konfiguration-per-codelisten)
   * [Sicherung und Wiederherstellung (Backup & Restore)](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#sicherung-und-wiederherstellung-backup--restore)
   * [Monitoring und Logging](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#monitoring-und-logging)
   * [Sicherheitskonzept](https://github.com/gdi-be/mde-deployment/wiki/Betriebsanleitung#sicherheitskonzept)
