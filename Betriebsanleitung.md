@@ -11,7 +11,7 @@
 - [Systemvoraussetzungen](#systemvoraussetzungen)
 - [Installation und Inbetriebnahme](#installation-und-inbetriebnahme)
 - [Betrieb und Pflege](#betrieb-und-pflege)
-- [Konfiguration per Codelisten](#konfiguration-per-codelisten)
+- [Konfiguration per Codelisten](#konfiguration-per-codelisten) 
 - [Sicherung und Wiederherstellung (Backup & Restore)](#sicherung-und-wiederherstellung-backup--restore)
 - [Monitoring und Logging](#monitoring-und-logging)
 - [Sicherheitskonzept](#sicherheitskonzept)
