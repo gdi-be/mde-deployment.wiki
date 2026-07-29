@@ -1,3 +1,5 @@
+**ACHTUNG: WIP - Umzug der Inhalte nach GithubPages in Arbeit, bitte hier keine inhaltlichen Änderungen mehr vornehmen**
+
 ### Willkommen im Wiki des Metadateneditor Berlin
 
 Hier finden sie Anleitungen zum Betrieb inklusive Systembeschreibung, die Entwicklungsdokumentation sowie die Benutzeranleitung.
