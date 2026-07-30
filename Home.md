@@ -1,4 +1,4 @@
-**ACHTUNG: WIP - Umzug der Inhalte nach GithubPages in Arbeit, bitte hier keine inhaltlichen Änderungen mehr vornehmen**
+**ACHTUNG: Umzug der Inhalte nach GithubPages in Arbeit, bitte hier keine inhaltlichen Änderungen mehr vornehmen, neuer Link: https://gdi-be.github.io/mde-docs/docs/Home**
 
 ### Willkommen im Wiki des Metadateneditor Berlin
 
